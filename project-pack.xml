@@ -1,0 +1,5218 @@
+This file is a merged representation of a subset of the codebase, containing specifically included files, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: lib/**, pubspec.yaml, README.md
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+lib/constants/constants.dart
+lib/firebase_options.dart
+lib/helpers/alert_dialoge_helper.dart
+lib/helpers/auth_cubit.dart
+lib/helpers/auth_states.dart
+lib/helpers/brands_cubit.dart
+lib/helpers/brands_states.dart
+lib/helpers/data.dart
+lib/helpers/errors_handling.dart
+lib/helpers/favorite_cubit.dart
+lib/helpers/favorite_states.dart
+lib/helpers/firebase_auth.dart
+lib/helpers/firebase_messaging_helper.dart
+lib/helpers/helper_functions.dart
+lib/helpers/product_cubit.dart
+lib/helpers/product_states.dart
+lib/helpers/search_cubit.dart
+lib/helpers/search_states.dart
+lib/helpers/validators/add_car_validators.dart
+lib/main.dart
+lib/models/brand.dart
+lib/models/product.dart
+lib/models/province.dart
+lib/models/user.dart
+lib/mvvm/brand_vm.dart
+lib/mvvm/product_vm.dart
+lib/mvvm/user_vm.dart
+lib/ui/components/custom_alert.dart
+lib/ui/components/custom_button.dart
+lib/ui/components/custom_card.dart
+lib/ui/components/custom_clipper.dart
+lib/ui/components/custom_drawer.dart
+lib/ui/components/custom_dropdown.dart
+lib/ui/components/custom_features.dart
+lib/ui/components/custom_header.dart
+lib/ui/components/custom_login_alert.dart
+lib/ui/components/custom_login.dart
+lib/ui/components/custom_main_home.dart
+lib/ui/components/custom_register.dart
+lib/ui/components/custom_search.dart
+lib/ui/components/custom_text_field.dart
+lib/ui/components/custom_text.dart
+lib/ui/components/custom_title_text.dart
+lib/ui/screens/add_car_screen.dart
+lib/ui/screens/auth_screen.dart
+lib/ui/screens/brand_screen.dart
+lib/ui/screens/car_details_screen.dart
+lib/ui/screens/client_products_screen.dart
+lib/ui/screens/clip_test.dart
+lib/ui/screens/favorite_screen.dart
+lib/ui/screens/home_screen.dart
+lib/ui/screens/main_screen.dart
+lib/ui/screens/profile_screen.dart
+lib/ui/screens/search_screen.dart
+lib/ui/screens/splash_screen.dart
+pubspec.yaml
+README.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="lib/constants/constants.dart">
+import "package:flutter/material.dart";
+import "package:url_launcher/url_launcher.dart";
+
+class Constants {
+  static const String REGISTERPATH =
+      "https://carzone.dev-options.com/api/register_by_email";
+  static const String LOGINPATH = "https://carzone.dev-options.com/api/login";
+  static const String BRANDPATH = "https://carzone.dev-options.com/api/brands";
+  static const String PRODUCTPATH =
+      "https://carzone.dev-options.com/api/products";
+  static const Icon MAINIMAGEICON = Icon(Icons.person);
+  Future<void> openWhatsApp({required String phone}) async {
+    final String phoneNumber = phone; // Example: "967772850372"
+    final String message = "مرحباً، أود التواصل معكم";
+    final Uri whatsappUri = Uri.parse(
+      "https://wa.me/$phoneNumber?text=${Uri.encodeComponent(message)}",
+    );
+
+    if (!await launchUrl(whatsappUri, mode: LaunchMode.externalApplication)) {
+      throw Exception("لم يتم فتح واتساب");
+    }
+  }
+
+  static Color fromHex(String hexString) {
+    final buffer = StringBuffer();
+    if (hexString.length == 6 || hexString.length == 7) buffer.write('ff');
+    buffer.write(hexString.replaceFirst('#', ''));
+    return Color(int.parse(buffer.toString(), radix: 16));
+  }
+
+  //theme
+  //
+  //colors
+  static const Color mainColor = Color(0xffdae0e7);
+  static const Color appBarColor = Color(0xff2f4f9f);
+  static const Color SECONDCOLOR = Color(0xff7491DF);
+}
+
+enum SORTBYOPTIONS { highToLow, atoz, ztoa, lowToHigh }
+</file>
+
+<file path="lib/firebase_options.dart">
+// File generated by FlutterFire CLI.
+// ignore_for_file: type=lint
+import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, kIsWeb, TargetPlatform;
+
+/// Default [FirebaseOptions] for use with your Firebase apps.
+///
+/// Example:
+/// ```dart
+/// import 'firebase_options.dart';
+/// // ...
+/// await Firebase.initializeApp(
+///   options: DefaultFirebaseOptions.currentPlatform,
+/// );
+/// ```
+class DefaultFirebaseOptions {
+  static FirebaseOptions get currentPlatform {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'DefaultFirebaseOptions have not been configured for web - '
+        'you can reconfigure this by running the FlutterFire CLI again.',
+      );
+    }
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        return android;
+      case TargetPlatform.iOS:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for ios - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
+      case TargetPlatform.macOS:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for macos - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
+      case TargetPlatform.windows:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for windows - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
+      case TargetPlatform.linux:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for linux - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
+      default:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions are not supported for this platform.',
+        );
+    }
+  }
+
+  static const FirebaseOptions android = FirebaseOptions(
+    apiKey: 'AIzaSyBTwyJK2NhMtQkJxene7xbofKT1re-Uzbc',
+    appId: '1:172313985998:android:f9254523e5b6d2a42d619f',
+    messagingSenderId: '172313985998',
+    projectId: 'car-zone-ba4e3',
+    storageBucket: 'car-zone-ba4e3.firebasestorage.app',
+  );
+}
+</file>
+
+<file path="lib/helpers/alert_dialoge_helper.dart">
+import 'package:flutter/material.dart';
+
+class AlertDialogHelper {
+  AlertDialogHelper._();
+  static AlertDialogHelper? instance;
+  static AlertDialogHelper? get getInstance {
+    if (instance == null) instance = AlertDialogHelper._();
+    return instance!;
+  }
+
+  Future<bool> showDeleteDialog(
+    BuildContext context, {
+    bool? isDelete = false,
+    required String alertTitle,
+    required String alertMessage,
+  }) async {
+    return await showDialog<bool>(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) {
+            return AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(15),
+              ),
+              content: Text(
+                alertMessage,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16),
+              ),
+              actionsAlignment: MainAxisAlignment.spaceEvenly,
+              actions: [
+                // Cancel button
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        backgroundColor: Colors.grey.shade300,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 10,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.pop(context, false);
+                      },
+                      child: Center(
+                        child: Text(
+                          isDelete == true ? "إلغاء" : "حسنا",
+                          style: TextStyle(color: Colors.black87, fontSize: 16),
+                        ),
+                      ),
+                    ),
+
+                    // Confirm Delete button
+                    isDelete == true
+                        ? TextButton(
+                            style: TextButton.styleFrom(
+                              backgroundColor: Colors.red.shade600,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 10,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            onPressed: () {
+                              Navigator.pop(context, true);
+                            },
+                            child: Text(
+                              isDelete == false ? "حذف" : "موافق",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                              ),
+                            ),
+                          )
+                        : Container(),
+                  ],
+                ),
+              ],
+            );
+          },
+        ) ??
+        false;
+  }
+}
+</file>
+
+<file path="lib/helpers/auth_cubit.dart">
+import 'package:car_zone/helpers/auth_states.dart';
+import 'package:car_zone/helpers/firebase_auth.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:car_zone/helpers/alert_dialoge_helper.dart';
+import 'package:car_zone/helpers/brands_cubit.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:image_picker/image_picker.dart';
+
+
+
+class AuthCubit extends Cubit<AuthStates> {
+  AuthCubit() : super(NotAuthenticated());
+  FirebaseAuthHelper? _authHelper = FirebaseAuthHelper.getInstance;
+  FirebaseAuthHelper? get authHelper => _authHelper;
+  login() {}
+  register({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    emit(Authenticating());
+    bool? isCreated = await authHelper?.registerbyUserandEmail(
+      email: email,
+      password: password,
+      name: name,
+    );
+    isCreated == true ? emit(Authenticated()) : emit(NotAuthenticated());
+  }
+
+  Future<UserCredential> signInWithGoogle() async {
+    await GoogleSignIn.instance.initialize(
+      serverClientId:
+          "172313985998-lvt0tebe81f06gpq3s4puph9485h9mh2.apps.googleusercontent.com",
+    );
+
+    final GoogleSignInAccount? googleUser = await GoogleSignIn.instance
+        .authenticate();
+
+    final GoogleSignInAuthentication? googleAuth = googleUser?.authentication;
+
+    final credential = GoogleAuthProvider.credential(
+      idToken: googleAuth?.idToken,
+    );
+
+    return await FirebaseAuth.instance.signInWithCredential(credential);
+  }
+
+  updateUserProfile({required String name,required String email,required String password}){
+    Dio dio=Dio();
+    
+  }
+
+}
+</file>
+
+<file path="lib/helpers/auth_states.dart">
+class AuthStates {}
+
+class NotAuthenticated extends AuthStates {}
+
+class Authenticating extends AuthStates {}
+
+class Authenticated extends AuthStates {}
+</file>
+
+<file path="lib/helpers/brands_cubit.dart">
+import 'package:car_zone/constants/constants.dart';
+import 'package:car_zone/helpers/brands_states.dart';
+import 'package:car_zone/models/product.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
+
+import '../models/brand.dart';
+import '../models/user.dart';
+
+class BrandsCubit extends Cubit<BrandsStates> {
+  BrandsCubit() : super(InitializeState());
+  Dio dio = Dio();
+
+  final box = GetStorage();
+
+  int? update;
+  String? user_name;
+  String? user_image;
+  String? user_email;
+  int? user_id;
+  int? id;
+  String brandName = "";
+  String resultMessage = "";
+  dynamic statusCode;
+  dynamic foundItemValue;
+  List<int> favorites = [];
+  List<Product> sorted = [];
+  List<Brand> brands = [];
+
+  // User Auth //
+  // Start Vars //
+
+  Map<String, dynamic>? result;
+  mapLooper({required Map map, final item}) {
+    for (var entry in map.entries) {
+      if (entry.value is Map) {
+        Map subMap = entry.value as Map;
+        for (var subEntry in subMap.entries) {
+          if (subEntry.key == item) {
+            foundItemValue = subEntry.value;
+          }
+        }
+      }
+    }
+    return foundItemValue;
+  }
+
+  //  End Vars
+  Future<dynamic> registerUser({
+    required String name,
+    required String email,
+    required String password,
+    String? google_id,
+    String? image,
+    String? phone,
+  }) async {
+    try {
+      Response<Map<String, dynamic>?> response = await dio.post(
+        Constants.REGISTERPATH,
+        options: Options(
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+          },
+        ),
+        data: User(name: name, email: email, password: password, image: image),
+      );
+      result = response.data!;
+      if (result != null && result?['status'] == true) {
+        user_id = mapLooper(map: result!, item: 'id');
+        user_name = mapLooper(map: result!, item: 'name');
+        user_image = mapLooper(map: result!, item: 'user_image');
+        user_email = mapLooper(map: result!, item: 'email');
+        if (user_email != null ||
+            user_image != null ||
+            user_name != null ||
+            user_id != null) {
+          box.write('user_id', user_id);
+          box.write('user_name', user_name);
+          box.write('user_email', user_email);
+        }
+
+        print(
+          "${(box.read('user_id'), box.read('user_name'), box.read('user_email'))}",
+        );
+        return true;
+      }
+      print("Success: ${response.data}");
+    } on DioException catch (e) {
+      print("Status: ${e.response?.statusCode}");
+      statusCode = e.response?.statusCode;
+      print("Error: ${e.response?.data}");
+      return false;
+    } catch (e) {
+      resultMessage = "Failed to register user: ${e.toString()}";
+      return false;
+    }
+  }
+
+  Future<dynamic> loginUser({
+    required String email,
+    required String password,
+  }) async {
+    Dio dio = Dio();
+    resultMessage = "";
+    Map<String, dynamic>? result;
+
+    try {
+      Response<Map<String, dynamic>?> response = await dio.post(
+        Constants.LOGINPATH,
+        options: Options(
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+          },
+        ),
+        data: User(email: email, password: password, name: ''),
+      );
+
+      result = response.data!;
+      if (result != null ||
+          result.length != 0 ||
+          result.isNotEmpty ||
+          result.entries.isNotEmpty) {
+        user_id = mapLooper(map: result, item: "id");
+
+        user_email = mapLooper(map: result, item: "email");
+        user_name = mapLooper(map: result, item: "name");
+
+        if (user_id != null) {}
+      }
+      // finalResult = User.fromJson(result);
+
+      print("Success: ${response.data}");
+    } on DioException catch (e) {
+      print("Status: ${e.response?.statusCode}");
+      print("Error: ${e.response?.data}");
+    } catch (e) {
+      resultMessage = "Failed to sign In the client: ${e.toString()}";
+    }
+    return resultMessage;
+  }
+
+  // End User Auth //
+
+  getGovernateBasedOnProvinceID(int provinceID) {}
+  getBrandNameFromID({int? brand_id, int? update}) async {
+    if (update == 1) {
+      findBrandName(brandID: int.parse(brand_id.toString()));
+    }
+  }
+
+  Future<List<Brand>>? getAllBrands() async {
+    List<dynamic>? result;
+
+    Response<List<dynamic>> allBrands = await dio.get(
+      Constants.BRANDPATH,
+      options: Options(
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+      ),
+    );
+    result = allBrands.data;
+    brands = result!.map((brand) {
+      return Brand.fromJson(brand);
+    }).toList();
+
+    return brands;
+  }
+
+  findBrandName({required int brandID}) async {
+    await getAllBrands()!;
+
+    brandName = brands.where((brand) => brand.id == brandID).first.name;
+  }
+
+  getBrands() async {
+    brands = await getAllBrands()!;
+    // if (brands.length != 0) emit(FetchedState(brands: brands));
+  }
+}
+</file>
+
+<file path="lib/helpers/brands_states.dart">
+import 'package:car_zone/models/product.dart';
+
+abstract class BrandsStates {}
+
+class InitializeState extends BrandsStates {}
+
+class FetchedState extends BrandsStates {
+  List<Product> products = [];
+  FetchedState({required this.products});
+}
+</file>
+
+<file path="lib/helpers/data.dart">
+List<String> governates = [
+  "Abyan",
+  "Aden",
+  "Al Bayda",
+  "Al Hudaydah",
+  "Al Jawf",
+  "Amanat Al Asimaha",
+  "Amran",
+  "Dhale",
+  "Dhamar",
+  "Hadramaut",
+  "Hajjah",
+  "Ibb",
+  "Lahij",
+  "Ma'rib",
+  "Raymah",
+  "Sa'dah",
+  "Sana'a",
+  "Shabwah",
+  "Socotra",
+  "Taiz",
+];
+
+Map<String, List<String>> yemeniProvinces = {
+  "Aden": [
+    "Al Buraiqa",
+    "Al Mansura",
+    "Al Mualla",
+    "Al Shaikh Outhman",
+    "Crater",
+    "Dar Sad",
+    "Khormaksar",
+    "Tawahi",
+  ],
+  "Al Bayda": [
+    "Al Bayda",
+    "Al Malagim",
+    "Al Quraishyah",
+    "As Sawadiyah",
+    "At Taffah",
+    "Az Zahir",
+    "Na'man",
+    "Radman Al Awad",
+    "Rada",
+    "Wald Rabi'",
+    "Maswarah",
+    "Mukayras",
+  ],
+  "Al Hudaydah": [
+    "Al Hajjaylah",
+    "Al Khawkhah",
+    "Al Mansuriyah",
+    "Al Mighlaf",
+    "Al Qanawis",
+    "Alluheyah",
+    "Bajil",
+    "Bayt Al Faqih",
+    "Bura",
+    "Hays",
+    "Jabal Ra's",
+    "Zabid",
+  ],
+  "Al Jawf": [
+    "Al Hazm",
+    "Al Matammah",
+    "Al Maslub",
+    "Al Ghayl",
+    "Kharab Al Marashi",
+    "Khabb wa ash Sha'af",
+    "Rajuzah",
+  ],
+  "Amanat Al Asimaha": [
+    "Al Wahdah",
+    "Az'zal",
+    "Ma'ain",
+    "Shu'aub",
+    "Safia",
+    "Sabaeen",
+    "Thawrah",
+  ],
+  "Amran": [
+    "Amran",
+    "Al Ashah",
+    "Al Madan",
+    "Al Qaflah",
+    "As Sawd",
+    "Bani Suraim",
+    "Dhu Bin",
+    "Harf Sufyan",
+    "Huth",
+    "Raydah",
+    "Shaharah",
+    "Suwayr",
+  ],
+  "Dhale": ["Al Azariq", "Al Husha", "Al Juban", "Damt", "Qa'atabah"],
+  "Dhamar": [
+    "Anss",
+    "Dhamar",
+    "Jahran",
+    "Maghrib Ans",
+    "Mayfa'at Anss",
+    "Utmah",
+    "Wusab Al Ali",
+    "Wusab As Safil",
+  ],
+  "Hadramaut": [
+    "Al Mukalla",
+    "Ash Shihr",
+    "Tarim",
+    "Sayun",
+    "Shibam",
+    "Hajr",
+    "Daw'an",
+    "Ghail Bawazir",
+    "Rakhyah",
+    "Sah",
+    "Yabuth",
+  ],
+  "Hajjah": [
+    "Abs",
+    "Al Mahabishah",
+    "Al Miftah",
+    "Ash Shaghadirah",
+    "Bani Al Awam",
+    "Bani Qais",
+    "Hajjah",
+    "Ku'aydinah",
+    "Mustaba",
+    "Washhah",
+  ],
+  "Ibb": [
+    "Al Dhihar",
+    "Al Makhadir",
+    "Al Qafr",
+    "Ar Radmah",
+    "As Sabrah",
+    "As Saddah",
+    "Ba'dan",
+    "Dhi As Sufal",
+    "Far Al Udayn",
+    "Hazm Al Udayn",
+    "Jiblah",
+    "Mudhaykhirah",
+    "Yarim",
+  ],
+  "Lahij": [
+    "Al Hawtah",
+    "Al Madaribah Wa Al Arah",
+    "Al Maqatirah",
+    "Habil Jabr",
+    "Radfan",
+    "Tuban",
+    "Yafa'a",
+  ],
+  "Ma'rib": [
+    "Harib",
+    "Harib Al Qaramish",
+    "Jabal Murad",
+    "Mahliyah",
+    "Marib City",
+    "Marib",
+    "Raghwan",
+    "Sirwah",
+  ],
+  "Raymah": [
+    "Al Jabin",
+    "Al Ghurfah",
+    "As Salafiyah",
+    "Bilad At Ta'am",
+    "Kusmah",
+    "Mazhar",
+  ],
+  "Sa'dah": [
+    "Al Dhaher",
+    "Al Hashwah",
+    "Al Safra",
+    "Baqim",
+    "Kitaf wa Al Boqe'e",
+    "Razih",
+    "Sa'dah",
+    "Sahar",
+    "Shada'a",
+  ],
+  "Sana'a": [
+    "Al Haymah Ad Dakhiliyah",
+    "Al Haymah Al Kharijiyah",
+    "Bani Dhabyan",
+    "Bani Hushaysh",
+    "Bani Matar",
+    "Hamdan",
+    "Jihanah",
+    "Khawlan",
+    "Manakhah",
+    "Sanhan",
+  ],
+  "Shabwah": [
+    "Ataq",
+    "Bayhan",
+    "Habban",
+    "Merkhah As Sufla",
+    "Merkhah Al Ulya",
+    "Nisab",
+    "Rawdah",
+  ],
+  "Socotra": ["Hadibu", "Qalansiyah wa Abd Al Kuri"],
+  "Taiz": [
+    "Al Mawasit",
+    "Al Misrakh",
+    "Al Mudhaffar",
+    "Al Qahirah",
+    "Al Ta'iziyah",
+    "Dimnat Khadir",
+    "Jabal Habashi",
+    "Maqbanah",
+    "Mashra'a Wa Hadnan",
+    "Mawiyah",
+    "Sabir Al Mawadim",
+    "Salah",
+    "Shara'b Ar Rawnah",
+    "Shara'b As Salam",
+  ],
+};
+
+final List<String> carBrands = ['Toyota', 'Hundai', 'Kia'];
+List<String> carModels = ['2010', '2018', '2020'];
+List<String> carFuels = ['بنزين', 'ديزل', 'غاز', 'كهرباء'];
+List<String> carTypes = ['جديدة', 'مستخدمة'];
+</file>
+
+<file path="lib/helpers/errors_handling.dart">
+import 'package:dio/dio.dart';
+
+class ErrorsManager {
+  Dio dio = Dio();
+  errorManager({required Future<dynamic> Function() onDoFunction}) async {
+    try {
+      await onDoFunction();
+    } on DioException catch (e) {
+      switch (e) {
+        case DioException.connectionTimeout:
+          return "Fetching data failed because of:  ${e.message}...";
+        case DioException.badResponse:
+          return "The following error occured: ${e.error}";
+      }
+    }
+    // if (e.type == DioExceptionType.connectionTimeout) {
+    //   return "Fetching data ${e.message}...";
+    // }
+    //
+    //
+    // if (e.error != null) {
+    //   return "The following error occured: ${e.error}";
+    // }    }
+    catch (e) {
+      return "Unknown Error";
+    }
+  }
+}
+</file>
+
+<file path="lib/helpers/favorite_cubit.dart">
+import 'package:car_zone/helpers/favorite_states.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
+
+import '../models/product.dart';
+
+class FavoriteCubit extends Cubit<FavoritesStates> {
+  FavoriteCubit() : super(InitializeState());
+  List<Product> favProducts = [];
+  final box = GetStorage();
+  bool isFavorite(int id) {
+    final stored = box.read("favorites") ?? [];
+    return stored.contains(id);
+  }
+
+  void addFavorite({required int ID}) {
+    List<dynamic> stored = box.read('favorites') ?? [];
+
+    List<int> favorites = stored.map((e) => int.parse(e.toString())).toList();
+
+    if (!favorites.contains(ID)) {
+      favorites.add(ID);
+    } else {
+      favorites.remove(ID);
+    }
+
+    box.write('favorites', favorites);
+  }
+
+  filterAllFavoriteProducts({required List<Product> products}) {
+    final stored = box.read("favorites");
+
+    // Cast safely to List<int>
+    favProducts = stored
+        .map((favId) {
+          final matches = products.where((p) => p.id?.toInt() == favId);
+          return matches.isEmpty ? null : matches.first;
+        })
+        .where((p) => p != null)
+        .cast<Product>()
+        .toList();
+
+    if (favProducts.length != 0) {
+      emit(FavoritesUpdatedState());
+    }
+  }
+}
+</file>
+
+<file path="lib/helpers/favorite_states.dart">
+class FavoritesStates {}
+
+class InitializeState extends FavoritesStates {}
+
+class FavoritesUpdatedState extends FavoritesStates {}
+</file>
+
+<file path="lib/helpers/firebase_auth.dart">
+import 'package:firebase_auth/firebase_auth.dart';
+
+class FirebaseAuthHelper {
+  FirebaseAuthHelper._();
+  static FirebaseAuthHelper? _instance;
+  static FirebaseAuthHelper? get getInstance {
+    if (_instance == null) _instance = FirebaseAuthHelper._();
+    return _instance!;
+  }
+
+  FirebaseAuth _auth = FirebaseAuth.instance;
+  User? user;
+  Future<bool> registerbyUserandEmail({
+    required String email,
+    required String password,
+    String? name,
+  }) async {
+    await _auth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+    user = _auth.currentUser;
+    user?.updateDisplayName(name);
+    return true;
+  }
+
+ 
+
+  loginInWithEmailandPassword({
+    required String email,
+    required String password,
+    String? name,
+  }) async {
+    UserCredential? _user = await _auth.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+    _user.user?.updateDisplayName(name);
+  }
+}
+</file>
+
+<file path="lib/helpers/firebase_messaging_helper.dart">
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
+class FirebaseMessagingHelper{
+    FirebaseMessagingHelper._();
+    FirebaseMessaging _fbMessaging=FirebaseMessaging.instance;
+    static FirebaseMessagingHelper? instance;
+    static FirebaseMessagingHelper? get getInstance{
+        if(instance==null)
+        instance=FirebaseMessagingHelper._();
+        return instance!;
+    }
+    FlutterLocalNotificationsPlugin notificationPlugin=FlutterLocalNotificationsPlugin();
+  Future<String?>  getToken()async{
+  String? fcmToken= await _fbMessaging.getToken();
+  return fcmToken;
+
+    }
+    Future<void> requestPermission()async{
+  NotificationSettings settings=   await _fbMessaging.requestPermission(
+    alert: true,
+    sound: true,
+    badge: true
+  );
+    }
+  
+ sendOnAppMessages(){
+    FirebaseMessaging.onMessage.listen((x){
+// showNotifications(x);   
+
+ });
+      FirebaseMessaging.onMessageOpenedApp.listen((x){
+     print("On messageOpenedApp notification is : ${x.notification?.title}");
+    });
+    
+
+  }
+
+ Future<void> localNotificatiosIntialization() async{
+    AndroidInitializationSettings androidLocalSetiings=AndroidInitializationSettings('ic_launcher');
+    DarwinInitializationSettings iphoneLocalSettings=DarwinInitializationSettings(
+
+    );
+
+    final InitializationSettings settings=InitializationSettings(
+     android: androidLocalSetiings,
+     iOS: iphoneLocalSettings
+    );
+    await notificationPlugin.initialize(settings);
+  }
+  Future<void> showNotifications() async{
+    AndroidNotificationDetails details=AndroidNotificationDetails("channelId", "channelName",priority: Priority.max,
+    enableVibration: true,enableLights: true
+    );
+    NotificationDetails platformDetails=NotificationDetails(
+      android: details
+    );
+    await notificationPlugin.show(0, "message?.notification?.title", "Testing on Local", platformDetails);
+  }
+}
+</file>
+
+<file path="lib/helpers/helper_functions.dart">
+
+</file>
+
+<file path="lib/helpers/product_cubit.dart">
+import 'package:car_zone/helpers/product_states.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../constants/constants.dart';
+import '../models/brand.dart';
+import '../models/product.dart';
+
+class ProductCubit extends Cubit<ProductStates> {
+  ProductCubit() : super(InitializeState());
+  final box = GetStorage();
+  late List<Brand> brands = [];
+  late String engine_cylinders;
+  XFile? main_image;
+  late String title, description, car_status, fuel_type, model;
+  late int user_id;
+  List<XFile?>? subImages;
+  String? latitude, longitude;
+  late int price, province_id;
+  int? brand_id;
+  List<XFile?> image = [];
+  List<Product> products = [];
+  Product? product;
+  late String brandName;
+  String resultMessage = "";
+  int? update;
+  List<Product> userProducts = [];
+
+  Future<void> getAllProducts() async {
+    emit(InitializeState());
+
+    final response = await dio.get(Constants.PRODUCTPATH);
+
+    products = (response.data['data'] as List)
+        .map((e) => Product.fromJson(e))
+        .toList();
+
+    emit(FetchedState(products: products));
+  }
+
+  int? product_id;
+  Dio dio = Dio();
+
+  getUserProducts() async {
+    int userID = box.read('user_id');
+    userProducts = [];
+    await getAllProducts();
+    if (products.length != 0 || products.isNotEmpty)
+      products.forEach((product) {
+        if (product.user_id == userID) userProducts.add(product);
+      });
+    if (userProducts.length != 0 || userProducts.isNotEmpty)
+      emit(FetchedUserProductsState(products: userProducts));
+  }
+
+  void sortProducts(SORTBYOPTIONS option) {
+    List<Product> sorted = [];
+    sorted = List<Product>.from(products);
+
+    switch (option) {
+      case SORTBYOPTIONS.highToLow:
+        sorted.sort((a, b) => b.price.compareTo(a.price));
+        break;
+      case SORTBYOPTIONS.lowToHigh:
+        sorted.sort((a, b) => a.price.compareTo(b.price));
+        break;
+      case SORTBYOPTIONS.atoz:
+        sorted.sort(
+          (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+        );
+        break;
+      case SORTBYOPTIONS.ztoa:
+        sorted.sort(
+          (a, b) => b.title.toLowerCase().compareTo(a.title.toLowerCase()),
+        );
+        break;
+    }
+
+    products = sorted;
+    emit(FetchedState(products: products));
+  }
+
+  getSpecificProduct({required int productID}) async {
+    await findProduct(productID: productID);
+  }
+
+  findProduct({required int productID}) async {
+    // emit(InitializeState());
+    product = products.where((product) => product.id == productID).first;
+    if (product != null) return;
+  }
+
+  FormData formData = FormData();
+  Future<dynamic> addProduct({
+    required String title,
+    required String description,
+    required double price,
+    required String car_status,
+    required int model_car,
+    required int engine_number,
+    required String fuel_type,
+    double? latitude,
+    double? longitude,
+    required int brand_id,
+    required int province_id,
+    required int user_id,
+    XFile? main_image,
+    List<XFile?>? subImages,
+  }) async {
+    formData = FormData.fromMap({
+      "title": title,
+      "description": description,
+      "price": price,
+      "brand_id": brand_id,
+      "car_status": car_status,
+      "engine_number": engine_number,
+      "fuel_type": fuel_type,
+      "province_id": province_id,
+      "subImages": subImages,
+      'main_image': main_image,
+      "user_id": box.read('user_id'),
+      "model_car": model_car,
+    });
+
+    if (subImages != null && subImages.isNotEmpty) {
+      for (var image in subImages) {
+        if (image != null) {
+          formData.files.add(
+            MapEntry(
+              "sub_images[]", // IMPORTANT: backend array name
+              await MultipartFile.fromFile(
+                image.path,
+                filename: image.path.split('/').last,
+              ),
+            ),
+          );
+        }
+      }
+    }
+
+    // MAIN IMAGE (must be a File)
+    if (main_image != null) {
+      formData.files.add(
+        MapEntry(
+          "main_image",
+          await MultipartFile.fromFile(
+            main_image.path,
+            filename: main_image.path.split('/').last,
+          ),
+        ),
+      );
+    }
+    try {
+      Response response = await dio.post(
+        Constants.PRODUCTPATH,
+        data: formData,
+        options: Options(
+          headers: {
+            "Authorization":
+                "Bearer 151|8aAuPLyoL7NTttU58h1ONUSd8Tfi9RqHUFrbwKMYc36929b4",
+            "Accept": "application/json",
+          },
+        ),
+      );
+      if (response.statusMessage == 'OK' && response.data != null) {
+        final result = response.data!;
+        await getAllProducts();
+
+        return resultMessage = "تم اضافة المنتج بنجاح";
+      }
+    } on DioException catch (e) {
+      resultMessage = e.toString();
+      if (e.response?.statusCode == 422) {
+        final msg = map422Error(e.response!.data);
+        throw Exception(msg);
+      }
+    } catch (e) {
+      resultMessage = "Failed to create product: ${e.toString()}";
+    }
+    return resultMessage = "تم اضافة المنتج بنجاح";
+  }
+
+  String map422Error(dynamic data) {
+    if (data is Map && data.containsKey("errors")) {
+      final errors = data["errors"] as Map<String, dynamic>;
+      return errors.values.first[0];
+    }
+    return "بيانات غير صحيحة";
+  }
+
+  Future<dynamic> updateProduct({
+    required String title,
+    required int product_id,
+    required String description,
+    required double price,
+    required int brand_id,
+    required String car_status,
+    required String fuel_type,
+    int? latitude,
+    int? longitude,
+    required int province_id,
+    XFile? main_image,
+    required int model_car,
+    required int user_id,
+    required List<XFile?>? subImages,
+    required int engine_number,
+  }) async {
+    formData = FormData.fromMap({
+      "title": title,
+      "description": description,
+      "price": price,
+      "brand_id": brand_id,
+      "car_status": car_status,
+      "engine_number": engine_number,
+      "fuel_type": fuel_type,
+      "province_id": province_id,
+      "subImages": subImages,
+      "user_id": user_id,
+      "model_car": model_car,
+    });
+    if (subImages != null && subImages.isNotEmpty) {
+      for (var image in subImages) {
+        if (image != null) {
+          formData.files.add(
+            MapEntry(
+              "sub_images[]", // IMPORTANT: backend array name
+              await MultipartFile.fromFile(
+                image.path,
+                filename: image.path.split('/').last,
+              ),
+            ),
+          );
+        }
+      }
+    }
+
+    getSpecificProduct(productID: product_id);
+    if (product != null) {
+      try {
+        Response response = await dio.post(
+          Constants.PRODUCTPATH + "/${product!.id}",
+          data: formData,
+          options: Options(
+            headers: {
+              "Authorization":
+                  "Bearer 151|8aAuPLyoL7NTttU58h1ONUSd8Tfi9RqHUFrbwKMYc36929b4",
+              "Accept": "application/json",
+            },
+          ),
+        );
+        final result = response.data;
+        if (result != null) {
+          await getAllProducts();
+          resultMessage = (result!['message'] + result!['success'].toString());
+
+          // products = await getAllProducts();
+        }
+      } on DioException catch (e) {
+        resultMessage = e.toString();
+        return;
+      } catch (e) {
+        resultMessage = "Failed to create product: ${e.toString()}";
+        return;
+      }
+    }
+  }
+
+  //Delete product function
+
+  Future<dynamic> deleteProduct({required int product_id}) async {
+    getSpecificProduct(productID: product_id);
+    print(product_id);
+    print(product);
+    if (product != null) {
+      try {
+        Response response = await dio.delete(
+          Constants.PRODUCTPATH + "/${product!.id}",
+          options: Options(
+            headers: {
+              "Authorization":
+                  "Bearer 151|8aAuPLyoL7NTttU58h1ONUSd8Tfi9RqHUFrbwKMYc36929b4",
+              "Accept": "application/json",
+            },
+          ),
+        );
+        var result = response.data;
+        if (result != null) {
+          await getAllProducts();
+          resultMessage = result!['message'];
+        }
+      } on DioException catch (e) {
+        resultMessage = e.toString();
+      } catch (e) {
+        resultMessage = "Failed to delete the product: ${e.toString()}";
+      }
+      return resultMessage;
+    }
+  }
+
+  //End delete product function
+
+  /// Returns a Map with keys 'governate' and 'province' from a province ID.
+  /// provinceId is the index of the province in its governate list.
+  Map<String, String>? getProvinceAndGovernate(
+    int provinceId,
+    Map<String, List<String>> provincesMap,
+  ) {
+    for (var entry in provincesMap.entries) {
+      String governate = entry.key;
+      List<String> provinceList = entry.value;
+
+      if (provinceId >= 0 && provinceId < provinceList.length) {
+        // provinceId matches this list
+        return {'governate': governate, 'province': provinceList[provinceId]};
+      }
+    }
+
+    return null; // Not found
+  }
+}
+</file>
+
+<file path="lib/helpers/product_states.dart">
+import '../models/product.dart';
+
+class ProductStates {}
+
+class InitializeState extends ProductStates {}
+
+class LoadingState extends ProductStates {}
+
+class FetchedState extends ProductStates {
+  List<Product> products = [];
+  FetchedState({required this.products});
+}
+
+class FetchedUserProductsState extends ProductStates {
+  List<Product> products = [];
+  FetchedUserProductsState({required this.products});
+}
+
+class ErrorState extends ProductStates {}
+</file>
+
+<file path="lib/helpers/search_cubit.dart">
+import 'package:car_zone/helpers/product_cubit.dart';
+import 'package:car_zone/helpers/search_states.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../models/product.dart';
+
+class SearchCubit extends Cubit<SearchStates> {
+  SearchCubit() : super(InitializeSearchState());
+  List<Product> results = [];
+
+  onChangeFunction({required String value, required ProductCubit cubit}) async {
+    if (results.length == 0 && value.isEmpty) {
+      results = [];
+      emit(InitializeSearchState());
+    }
+    ;
+    if (cubit.products.length != 0 || value.isNotEmpty) {
+      results = [];
+      emit(LoadingSearchState());
+
+      results = await cubit.products
+          .where((product) => product.title.contains(value.toString()))
+          .toList();
+      if (results.length == 0) emit(InitializeSearchState());
+
+      if (results.length != 0) emit(FoundSearchState(results: results));
+    }
+  }
+}
+</file>
+
+<file path="lib/helpers/search_states.dart">
+import '../models/product.dart';
+
+class SearchStates {}
+
+class InitializeSearchState extends SearchStates {}
+
+class LoadingSearchState extends SearchStates {}
+
+class FoundSearchState extends SearchStates {
+  late List<Product> results;
+  FoundSearchState({required this.results});
+}
+</file>
+
+<file path="lib/helpers/validators/add_car_validators.dart">
+import 'package:image_picker/image_picker.dart';
+
+class AddCarValidators {
+  static String? requiredText(String? v, {int min = 1}) {
+    if (v == null || v.trim().isEmpty) return "هذا الحقل مطلوب";
+    if (v.length < min) return "الحد الأدنى $min أحرف";
+    return null;
+  }
+
+  static String? engineNumber(String? v) {
+    if (v == null || v.isEmpty) return "رقم المحرك مطلوب";
+    if (!RegExp(r'^\d+$').hasMatch(v)) return "يجب إدخال أرقام فقط";
+    if (v.length > 4) return "رقم المحرك لا يتجاوز 4 أرقام";
+    if (int.parse(v) <= 0) return "رقم المحرك غير صالح";
+    return null;
+  }
+
+  static String? provinceId(String? v) {
+    if (v == null || v.isEmpty) return "المحافظة مطلوبة";
+    final id = int.tryParse(v);
+    if (id == null) return "قيمة غير صالحة";
+    if (id < 0 || id > 4) return "المحافظة غير صالحة";
+    return null;
+  }
+
+  static String? price(String? v) {
+    final p = double.tryParse(v ?? "");
+    if (p == null || p <= 0) return "السعر غير صالح";
+    return null;
+  }
+
+  static String? latitude(String? v) {
+    final lat = double.tryParse(v ?? "");
+    if (lat == null || lat < -90 || lat > 90) {
+      return "خط العرض غير صحيح";
+    }
+    return null;
+  }
+
+  static String? longitude(String? v) {
+    final lon = double.tryParse(v ?? "");
+    if (lon == null || lon < -180 || lon > 180) {
+      return "خط الطول غير صحيح";
+    }
+    return null;
+  }
+
+  static String? subImages(List<XFile?>? images) {
+    if (images == null || images.length < 2) {
+      return "يجب إضافة صورتين على الأقل";
+    }
+    return null;
+  }
+}
+</file>
+
+<file path="lib/main.dart">
+import 'package:car_zone/helpers/auth_cubit.dart';
+import 'package:car_zone/helpers/brands_cubit.dart';
+import 'package:car_zone/helpers/favorite_cubit.dart';
+import 'package:car_zone/helpers/firebase_messaging_helper.dart';
+import 'package:car_zone/helpers/product_cubit.dart';
+import 'package:car_zone/helpers/search_cubit.dart';
+import 'package:car_zone/ui/screens/add_car_screen.dart';
+import 'package:car_zone/ui/screens/auth_screen.dart';
+import 'package:car_zone/ui/screens/brand_screen.dart';
+import 'package:car_zone/ui/screens/car_details_screen.dart';
+import 'package:car_zone/ui/screens/client_products_screen.dart';
+import 'package:car_zone/ui/screens/favorite_screen.dart';
+import 'package:car_zone/ui/screens/home_screen.dart';
+import 'package:car_zone/ui/screens/main_screen.dart';
+import 'package:car_zone/ui/screens/profile_screen.dart';
+import 'package:car_zone/ui/screens/splash_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
+
+import 'firebase_options.dart';
+
+Future<void> handleMessages(RemoteMessage message) async {}
+void main() async {
+  await GetStorage.init();
+  WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  ); // only here
+
+  //////////
+
+  final messaging = FirebaseMessaging.instance;
+
+  final settings = await messaging.requestPermission(
+    alert: true,
+    announcement: false,
+    badge: true,
+    carPlay: false,
+    criticalAlert: false,
+    provisional: false,
+    sound: true,
+  );
+
+  // It requests a registration token for sending messages to users from your App server or other trusted server environment.
+  String? token = await messaging.getToken();
+
+  print('Registration Token=$token');
+
+  FirebaseMessaging.onBackgroundMessage(handleMessages);
+  FirebaseMessagingHelper? helper = FirebaseMessagingHelper.getInstance;
+  helper?.sendOnAppMessages();
+  helper?.localNotificatiosIntialization();
+
+  //////////////////////////////
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+
+  runApp(
+    EasyLocalization(
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      startLocale: const Locale('ar'),
+      child: MyApp(),
+    ),
+  );
+}
+
+class MyApp extends StatefulWidget {
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (ctx) => BrandsCubit()..getBrands()),
+        BlocProvider(create: (ctx) => SearchCubit()),
+        BlocProvider(create: (ctx) => AuthCubit()),
+        BlocProvider(create: (ctx) => FavoriteCubit()),
+        BlocProvider(create: (ctx) => ProductCubit()),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        locale: context.locale,
+        supportedLocales: context.supportedLocales,
+        localizationsDelegates: context.localizationDelegates,
+        themeMode: ThemeMode.system,
+        routes: {
+          'splash': (ctx) => SplashScreen(),
+          'main': (ctx) => MainScreen(),
+          'favorite': (ctx) => FavoiriteScreen(isFav: true),
+          'profile': (ctx) => ProfileScreen(),
+          'auth': (ctx) => AuthScreen(authType: 0),
+          'register': (ctx) => AuthScreen(authType: 1),
+          'client': (ctx) => ClientProductsScreen(),
+          'home': (ctx) => HomeScreen(type: true),
+          'brand': (ctx) => BrandScreen(),
+          'details': (ctx) => CarDetailsScreen(product: null),
+          'add': (ctx) =>
+              AddCarScreen(dropdownMenuEntriesforYemeniProvinces: []),
+        },
+        initialRoute: 'main',
+        darkTheme: ThemeData(
+          useMaterial3: true,
+          fontFamily: 'Almarai',
+
+          colorScheme: ColorScheme.fromSwatch(
+            primarySwatch: Colors.blue,
+            brightness: Brightness.dark,
+          ),
+        ),
+        theme: ThemeData(
+          useMaterial3: true,
+          fontFamily: "Almarai",
+          colorScheme: ColorScheme.fromSwatch(
+            primarySwatch: Colors.blue,
+            brightness: Brightness.light,
+          ),
+        ),
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/models/brand.dart">
+class Brand {
+  int id;
+  String name;
+  List<Media>? media;
+
+  Brand({required this.id, required this.name, this.media});
+
+  factory Brand.fromJson(Map<String, dynamic> json) => Brand(
+    id: json["id"],
+    name: json["name"],
+    media: List<Media>.from(json["media"] ?? [].map((x) => Media.fromJson(x))),
+  );
+
+  Map<String, dynamic> toJson() => {"id": id, "name": name};
+}
+
+class Media {
+  String url;
+
+  Media({required this.url});
+
+  factory Media.fromJson(Map<String, dynamic> json) => Media(url: json["url"]);
+
+  Map<String, dynamic> toJson() => {"url": url};
+}
+</file>
+
+<file path="lib/models/product.dart">
+import 'dart:io';
+
+import 'package:image_picker/image_picker.dart';
+
+class Product {
+  String title;
+  String description;
+  double price;
+  String car_status;
+  int? model_car;
+  int? engine_number;
+  String fuel_type;
+  double? latitude;
+  double? longitude;
+  int brand_id;
+  int province_id;
+  int user_id;
+  File? main_image;
+  DateTime? createdAt;
+  List<XFile?>? subImages;
+  int? id;
+  Product({
+    required this.model_car,
+    required this.engine_number,
+    required this.title,
+    required this.description,
+    required this.price,
+    required this.brand_id,
+    required this.car_status,
+    required this.fuel_type,
+    this.latitude,
+    this.longitude,
+    this.main_image,
+    required this.province_id,
+    this.subImages,
+    required this.user_id,
+    this.id,
+  });
+
+  factory Product.fromJson(Map<String, dynamic> json) => Product(
+    id: json['id'],
+    title: json['title'],
+    description: json['description'],
+    price: double.parse(json['price']),
+    brand_id: json['brand_id'],
+    car_status: json['condition'],
+    engine_number: json['engine_number'],
+    fuel_type: json['fuel_type'],
+    model_car: json['model_car'],
+    main_image: json['main_image'],
+    user_id: json['user_id'],
+    province_id: json['province_id'],
+  );
+
+  toJson() => {
+    'id': this.id,
+    'title': this.title,
+    'description': description,
+    'price': price,
+    "model_car": model_car,
+    'brand_id': brand_id,
+    'car_status': car_status,
+    'fuel_type': fuel_type,
+    'latitude': latitude,
+    'longitude': longitude,
+    'main_image': main_image,
+    'user_id': user_id,
+    'subImages': "",
+  };
+}
+
+class SubImage {
+  List<File>? subImage;
+  SubImage({required this.subImage});
+  factory SubImage.fromJson(Map<String, dynamic> json) =>
+      SubImage(subImage: json['subImage']);
+  toJson() => {
+    "subImage": this.subImage!.map((sub) {
+      return sub;
+    }).toList(),
+  };
+}
+</file>
+
+<file path="lib/models/province.dart">
+class Province {
+  late String governate;
+  late List<String> provinces;
+
+  Province({required this.governate, required this.provinces});
+  factory Province.fromJson({required Map<String, List<String>> json}) {
+    return Province(governate: json['governate'].toString(), provinces: []);
+  }
+}
+</file>
+
+<file path="lib/models/user.dart">
+class User {
+  String name;
+  String email;
+  String password;
+  int? id;
+  String? image;
+
+  User({
+    required this.name,
+    required this.email,
+    required this.password,
+    this.image,
+  });
+
+  factory User.fromJson(Map<String, dynamic> json) => User(
+    name: json["name"],
+    email: json["email"],
+    image: json['image'],
+    password: json['password'],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "name": this.name,
+    "email": this.email,
+    'password': this.password,
+    'image': this.image,
+  };
+}
+</file>
+
+<file path="lib/mvvm/brand_vm.dart">
+import 'package:car_zone/models/product.dart';
+import 'package:dio/dio.dart';
+
+class BrandVM {
+  Dio dio = Dio();
+
+  addProduct({
+    required String id,
+    required String title,
+    required String description,
+    required double price,
+    required int brand_id,
+    required String car_status,
+    required String engine_cylinders,
+    required String fuel_type,
+    int? latitude,
+    int? longitude,
+    required int province_id,
+    required String main_image,
+    required String model,
+    required String user_id,
+    required List<SubImage> subImages,
+  }) {}
+}
+</file>
+
+<file path="lib/mvvm/product_vm.dart">
+class ProductVM {}
+</file>
+
+<file path="lib/mvvm/user_vm.dart">
+class UserVM {}
+</file>
+
+<file path="lib/ui/components/custom_alert.dart">
+import 'package:flutter/cupertino.dart';
+import 'package:get_storage/get_storage.dart';
+
+import '../../helpers/alert_dialoge_helper.dart';
+
+void customLogoutAlert({required BuildContext context}) async {
+  AlertDialogHelper alert = AlertDialogHelper.getInstance!;
+  final box = GetStorage();
+
+  bool confirmed = await alert.showDeleteDialog(
+    context,
+    isDelete: true,
+    alertTitle: "هل أنت متأكد؟",
+    alertMessage: "سيتم تسجيل الخروج؟",
+  );
+  if (!confirmed) return;
+  if (confirmed) {
+    if (box.read('user_id') != null) {
+      box.remove("user_id");
+    }
+    Navigator.pushNamed(context, 'auth');
+  }
+}
+
+void customLoginAlert({required BuildContext context}) async {
+  AlertDialogHelper alert = AlertDialogHelper.getInstance!;
+  final box = GetStorage();
+
+  bool confirmed = await alert.showDeleteDialog(
+    context,
+    isDelete: true,
+    alertTitle: "تنبية!",
+    alertMessage: "يجب تسجيل الدخول اولا",
+  );
+  if (!confirmed) return;
+  if (confirmed) {
+    if (box.read('user_id') != null) {
+      box.remove("user_id");
+    }
+    Navigator.pushNamed(context, 'auth');
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_button.dart">
+import 'package:flutter/material.dart';
+
+class CustomButton extends StatelessWidget {
+  String buttonText;
+  VoidCallback onSave;
+  CustomButton({required this.buttonText, required this.onSave, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      style: ButtonStyle(),
+      onPressed: onSave,
+      child: Center(child: Text(buttonText)),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_card.dart">
+import 'dart:io';
+
+import 'package:car_zone/helpers/brands_cubit.dart';
+import 'package:car_zone/helpers/favorite_states.dart';
+import 'package:car_zone/helpers/product_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:get_storage/get_storage.dart';
+
+import '../../helpers/favorite_cubit.dart';
+import '../../models/product.dart';
+import 'custom_features.dart';
+
+class CustomCard extends StatefulWidget {
+  final Product product;
+  String? search = "search";
+  bool? favorite = false;
+  CustomCard({super.key, required this.product, this.search, this.favorite});
+
+  @override
+  State<CustomCard> createState() => _CustomCardState();
+}
+
+class _CustomCardState extends State<CustomCard> {
+  List<Product> favProducts = [];
+  late bool isActive = false;
+
+  @override
+  Widget build(BuildContext context) {
+    ProductCubit productCubit = context.watch<ProductCubit>();
+    BrandsCubit brandsCubit = context.watch<BrandsCubit>();
+    FavoriteCubit favoriteCubit = context.watch<FavoriteCubit>();
+    final box = GetStorage();
+
+    Color iconColor = Colors.yellow;
+    IconData icon = Icons.favorite_border;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    void changeFavIconColor({required int ID}) {
+      final stored = box.read("favorites");
+
+      if (stored == null || stored is! List) return;
+
+      // Convert all values to int safely
+      List<int> favoriteIds = stored
+          .map((e) => int.tryParse(e.toString()) ?? -1)
+          .toList();
+
+      // If product is favorited → show red heart
+      if (favoriteIds.contains(ID)) {
+        icon = Icons.favorite;
+        iconColor = Colors.red;
+      } else {
+        icon = Icons.favorite_border;
+        iconColor = Colors.grey;
+      }
+
+      setState(() {}); // <-- REQUIRED
+    }
+
+    return Card(
+      color: isDark ? Colors.blueGrey.shade50 : Colors.white,
+      margin: EdgeInsets.only(bottom: 16, left: 8, right: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // -------------------------
+            // MAIN IMAGE
+            // -------------------------
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                clipBehavior: Clip.antiAlias,
+                height: 120,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.grey.shade500, width: 1),
+                ),
+                child: widget.product.main_image == null
+                    ? Image.network(
+                        "https://images.pexels.com/photos/858115/pexels-photo-858115.jpeg?cs=srgb&dl=cold-snow-landscape-858115.jpg&fm=jpg",
+                        fit: BoxFit.cover,
+                      )
+                    : Image.file(
+                        File(widget.product.main_image.toString()),
+                        fit: BoxFit.cover,
+                      ),
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            // -------------------------
+            // PRICE / ADDRESS / CURRENCY
+            // -------------------------
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  custom_features(
+                    text1: 'Engine',
+                    text2: widget.product.engine_number == null
+                        ? "4"
+                        : widget.product.engine_number.toString(),
+                    icon: FontAwesomeIcons.sliders,
+                  ),
+                  custom_features(
+                    text1: 'Fuel',
+                    text2: widget.product.fuel_type,
+                    icon: FontAwesomeIcons.gasPump,
+                  ),
+                  custom_features(
+                    text1: 'Status',
+                    text2: widget.product.car_status,
+                    icon: FontAwesomeIcons.calendar,
+                  ),
+                ],
+              ),
+            ),
+
+            // -------------------------
+            // FUEL TYPE
+            // -------------------------
+            SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SizedBox(width: 8),
+                Container(
+                  width: 200,
+                  child: Expanded(
+                    child: ElevatedButton(
+                      style: ButtonStyle(
+                        foregroundColor: WidgetStateProperty.all(Colors.white),
+                        backgroundColor: WidgetStateProperty.all(
+                          Color(0xff2f4f9f),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.pushNamed(
+                          context,
+                          'details',
+                          arguments: widget.product,
+                        );
+                      },
+                      child: Text("التفاصيل"),
+                    ),
+                  ),
+                ),
+
+                Spacer(),
+                BlocBuilder<FavoriteCubit, FavoritesStates>(
+                  builder: (ctx, state) {
+                    isActive = favoriteCubit.isFavorite(
+                      widget.product.id!.toInt(),
+                    );
+
+                    return widget.favorite == true
+                        ? Container()
+                        : InkWell(
+                            onTap: () {
+                              favoriteCubit.addFavorite(
+                                ID: widget.product.id!.toInt(),
+                              );
+                              setState(() {});
+                            },
+                            child: isActive == false
+                                ? FaIcon(
+                                    FontAwesomeIcons.heart,
+                                    color: isActive ? Colors.red : Colors.grey,
+                                  )
+                                : Icon(
+                                    Icons.favorite,
+                                    color: isActive ? Colors.red : Colors.black,
+                                  ),
+                          );
+                  },
+                ),
+                SizedBox(width: 8),
+              ],
+            ),
+
+            const SizedBox(height: 10),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_clipper.dart">
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+
+class CustomClip extends CustomClipper<Path>{
+  @override
+  Path getClip(Size size) {
+    var path=Path();
+    path.lineTo(0, size.height);
+    path.quadraticBezierTo(0, size.height-20, 30, size.height-20);
+    path.quadraticBezierTo(0, size.height-20, size.width-30, size.height-20);
+    path.quadraticBezierTo(size.width, size.height-20, size.width, size.height);
+    path.lineTo(size.width, 0);
+    path.close();
+    return path;
+  }
+
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) {
+    return true;
+  }
+
+}
+</file>
+
+<file path="lib/ui/components/custom_drawer.dart">
+import 'dart:io';
+
+import 'package:car_zone/helpers/brands_cubit.dart';
+import 'package:car_zone/ui/components/custom_alert.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
+
+class CustomDrawer extends StatelessWidget {
+  const CustomDrawer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<BrandsCubit>();
+    final box = GetStorage();
+
+    return box.read('user_id') != null
+        ? Drawer(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DrawerHeader(
+                  decoration: BoxDecoration(color: Colors.blueAccent),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            clipBehavior: Clip.antiAlias,
+                            width: 80,
+                            height: 80,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(40),
+                              border: BoxBorder.all(
+                                color: Colors.grey.shade600,
+                                width: 1,
+                              ),
+                            ),
+                            child: Image.file(
+                              File(
+                                box.read("user_image") ??
+                                    "assets/icons/avatar.webp",
+                              ),
+                              fit: BoxFit.fill,
+                            ),
+                          ),
+                          SizedBox(height: 10),
+                          Text(
+                            // box.read('name'),
+                            box.read("user_name") ?? "Jamal Assker",
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            box.read('user_email') ?? 'jamalassker@gmail.com',
+                            style: TextStyle(fontSize: 13),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                ElevatedButton(
+                  onPressed: () {
+                    context.setLocale(const Locale('ar'));
+                  },
+                  child: const Text('العربية'),
+                ),
+
+                ElevatedButton(
+                  onPressed: () {
+                    context.setLocale(const Locale('en'));
+                  },
+                  child: const Text('English'),
+                ),
+
+                InkWell(
+                  onTap: () async {
+                    if (box.read("user_id") != null) {
+                      customLogoutAlert(context: context);
+                    }
+                  },
+
+                  child: ListTile(
+                    leading: Icon(Icons.logout),
+                    title: Text("Logout"),
+                  ),
+                ),
+              ],
+            ),
+          )
+        : Container();
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_dropdown.dart">
+import 'package:car_zone/helpers/brands_cubit.dart';
+import 'package:car_zone/helpers/brands_states.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../helpers/product_cubit.dart';
+
+class CustomDropdown extends StatelessWidget {
+  CustomDropdown({
+    super.key,
+    required this.controller,
+    required this.hintText,
+    required this.label,
+    required this.dropdownMenuEntries,
+    required this.onSelected,
+    this.validator,
+  });
+  String? Function(String?)? validator;
+  String hintText;
+  String label;
+  TextEditingController controller;
+  List<String> dropdownMenuEntries;
+  final Function(String) onSelected;
+  Dio dio = Dio();
+
+  @override
+  Widget build(BuildContext context) {
+    final brandsCubit = context.read<BrandsCubit>();
+    ProductCubit productCubit = context.watch<ProductCubit>();
+
+    if (hintText == "Brand") {
+      return BlocBuilder<BrandsCubit, BrandsStates>(
+        builder: (ctx, state) {
+          final dropItems = brandsCubit.brands.map<DropdownMenuEntry<String>>((
+            brand,
+          ) {
+            final id = brand.id;
+            final name = brand.name;
+            return DropdownMenuEntry(value: id.toString(), label: name);
+          }).toList();
+          return DropdownMenu(
+            onSelected: (val) => onSelected(val.toString()),
+            inputDecorationTheme: InputDecorationTheme(
+              enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: Colors.grey.shade500),
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            hintText: hintText,
+            label: Text(label),
+            width: MediaQuery.sizeOf(context).width,
+            dropdownMenuEntries: dropItems,
+          );
+          ;
+        },
+      );
+      // Convert items to dropdown entries
+    }
+
+    // Normal dropdown entries
+    return DropdownMenu(
+      controller: controller,
+      onSelected: (val) => onSelected(val.toString()),
+      inputDecorationTheme: InputDecorationTheme(
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.grey.shade500),
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+      hintText: hintText,
+      label: Text(label),
+      width: MediaQuery.sizeOf(context).width,
+      dropdownMenuEntries: dropdownMenuEntries
+          .map(
+            (value) => DropdownMenuEntry(
+              // value: dropdownMenuEntries.indexOf(value),
+              value: value,
+              label: value,
+            ),
+          )
+          .toList(),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_features.dart">
+import 'package:car_zone/constants/constants.dart';
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
+class custom_features extends StatelessWidget {
+  String text1;
+  late String text2;
+  IconData icon;
+  custom_features({
+    required this.text1,
+    required this.text2,
+    required this.icon,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    bool isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Container(
+      padding: EdgeInsets.all(5),
+      height: 90,
+      width: 100,
+      decoration: BoxDecoration(
+        shape: BoxShape.rectangle,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.grey.shade300, width: 1),
+      ),
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(text1, style: TextStyle(color: Colors.grey)),
+            FaIcon(icon, color: Constants.appBarColor),
+            Text(
+              text2,
+              style: TextStyle(
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_header.dart">
+import 'package:easy_localization/easy_localization.dart' as ui;
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
+
+import '../../constants/constants.dart';
+import '../../helpers/brands_cubit.dart';
+import '../../helpers/product_cubit.dart';
+import '../../helpers/search_cubit.dart';
+
+class CustomHeader extends StatefulWidget {
+  late String value;
+  CustomHeader({super.key, required this.value});
+
+  @override
+  State<CustomHeader> createState() => _CustomHeaderState();
+}
+
+class _CustomHeaderState extends State<CustomHeader> {
+  bool isDropdownOpen = false;
+  String selectedValue = "";
+
+  @override
+  Widget build(BuildContext context) {
+    final AR = context.locale;
+    final searchCubit = context.read<SearchCubit>();
+    final brandCubit = context.read<BrandsCubit>();
+    ProductCubit productCubit = context.watch<ProductCubit>();
+
+    final box = GetStorage();
+    return Column(
+      children: [
+        SizedBox(height: 46),
+        Row(
+          children: [
+            IconButton(
+              icon: const Icon(Icons.menu, color: Colors.white),
+              onPressed: () {
+                Scaffold.of(context).openDrawer();
+              },
+            ),
+
+            const SizedBox(width: 8),
+            Expanded(
+              child: Container(
+                height: 45,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: TextField(
+                  style: const TextStyle(fontSize: 14, color: Colors.black),
+                  decoration: InputDecoration(
+                    hintText: "Search",
+                    hintStyle: TextStyle(
+                      color: Colors.grey.shade400,
+                      fontSize: 14,
+                    ),
+
+                    prefixIcon: Icon(
+                      Icons.search,
+                      color: Colors.grey.shade400,
+                      size: 22,
+                    ),
+
+                    prefixIconConstraints: const BoxConstraints(
+                      minWidth: 40,
+                      minHeight: 40,
+                    ),
+
+                    isDense: true,
+                    filled: true,
+                    fillColor: Colors.white,
+
+                    contentPadding: const EdgeInsets.symmetric(
+                      vertical: 10,
+                      horizontal: 0,
+                    ),
+
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(30),
+                      borderSide: BorderSide.none,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(30),
+                      borderSide: BorderSide.none,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(30),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            SizedBox(width: 10),
+            Container(
+              width: 42,
+              height: 42,
+              child: DropdownButtonFormField<SORTBYOPTIONS>(
+                isExpanded: true,
+                decoration: const InputDecoration(
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 8),
+                ),
+                icon: const Icon(
+                  textDirection: TextDirection.ltr,
+                  Icons.sort,
+                  color: Colors.white,
+                  size: 22,
+                ), // dropdownColor: Colors.white,
+                items: const [
+                  DropdownMenuItem(
+                    value: SORTBYOPTIONS.atoz,
+                    child: Text("الترتيب حسب أ-ي"),
+                  ),
+                  DropdownMenuItem(
+                    value: SORTBYOPTIONS.ztoa,
+                    child: Text("الترتيب حسب ي-أ"),
+                  ),
+                  DropdownMenuItem(
+                    value: SORTBYOPTIONS.lowToHigh,
+                    child: Text("السعر من الاصغر للاكبر"),
+                  ),
+                  DropdownMenuItem(
+                    value: SORTBYOPTIONS.highToLow,
+                    child: Text("السعر من الاكبر للاصغر"),
+                  ),
+                ],
+                onTap: () {
+                  setState(() => isDropdownOpen = true);
+                },
+                onChanged: (value) {
+                  setState(() {
+                    searchCubit.results = [];
+                    isDropdownOpen = false;
+                  });
+
+                  if (value != null) {
+                    productCubit.sortProducts(value);
+                  }
+                },
+                onSaved: (_) {
+                  setState(() => isDropdownOpen = false);
+                },
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_login_alert.dart">
+import 'package:flutter/material.dart';
+
+class CustomLoginAlert extends StatelessWidget {
+  const CustomLoginAlert({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      content: Text(
+        "يجب تسجيل الدخول اولا ",
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 16),
+      ),
+      actionsAlignment: MainAxisAlignment.spaceEvenly,
+      actions: [
+        // Cancel button
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            TextButton(
+              style: TextButton.styleFrom(
+                backgroundColor: Colors.grey.shade300,
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              onPressed: () {
+                Navigator.pushNamed(context, 'auth');
+              },
+              child: Center(
+                child: Text(
+                  "Login",
+                  style: TextStyle(color: Colors.black87, fontSize: 16),
+                ),
+              ),
+            ),
+
+            // Confirm Delete button
+            TextButton(
+              style: TextButton.styleFrom(
+                backgroundColor: Colors.red.shade600,
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              onPressed: () {
+                Navigator.pop(context, true);
+              },
+              child: Text(
+                "cancel",
+                style: TextStyle(color: Colors.white, fontSize: 16),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_login.dart">
+import 'package:car_zone/helpers/alert_dialoge_helper.dart';
+import 'package:car_zone/helpers/auth_cubit.dart';
+import 'package:car_zone/helpers/brands_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../screens/auth_screen.dart';
+import 'custom_button.dart';
+import 'custom_text_field.dart';
+
+class Login extends StatefulWidget {
+  const Login({super.key});
+
+  static String man = "Hello";
+
+  @override
+  State<Login> createState() => _RegisterState();
+}
+
+class _RegisterState extends State<Login> {
+  String? name;
+  String? email;
+  String? password;
+  XFile? userImage;
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<BrandsCubit>();
+    return Form(
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      key: _formKey,
+
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CustomTextField(
+            label: "Enter your email",
+
+            keyboardType: TextInputType.emailAddress,
+            hintText: 'Email',
+            icon: Icons.email,
+            onChanged: (value) {
+              email = value ?? 'jamal@gmail.com';
+            },
+          ),
+          SizedBox(height: 16),
+          CustomTextField(
+            label: "Enter your password",
+            hintText: "Password",
+            icon: Icons.lock,
+            isObSecure: true,
+            onChanged: (value) {
+              password = value ?? '1234567';
+            },
+          ),
+          SizedBox(height: 20),
+          SizedBox(height: 20),
+          CustomButton(
+            buttonText: 'LogIn',
+            onSave: () async {
+              if (_formKey.currentState!.validate()) {
+                CircularProgressIndicator();
+                //   If the form is valid, display a snackbar.
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('جاري تسجيل الدخول......')),
+                );
+              }
+
+              dynamic ok = await cubit
+                  .loginUser(email: 'jamal1@gmail.com', password: '1234567')
+                  .then((value) {
+                    final box = GetStorage();
+                    if (box.read('user_id') != null)
+                      print("USER ID IS AVAILABLE : ${box.read("user_id")}");
+
+                    Navigator.pushNamed(context, "main");
+                    return "";
+                  });
+            },
+          ),
+          SizedBox(height: 8),
+          ElevatedButton(
+            onPressed: () async {
+              AlertDialogHelper alert = AlertDialogHelper.getInstance!;
+
+              try {
+                final box = GetStorage();
+                final user = await AuthCubit().signInWithGoogle();
+                if (user.user?.email != null) {
+                  box.remove('user_email');
+
+                  box.write('user_email', user.user?.email);
+                  box.write('user_id', user.user?.uid);
+                }
+                Navigator.pushNamed(context, "main");
+                setState(() {});
+              } catch (e) {
+                await alert.showDeleteDialog(
+                  context,
+                  alertMessage: "فشل تسجيل الدخول! ${e.toString()}",
+                  alertTitle: "تنبية",
+                  isDelete: false,
+                );
+                return;
+              }
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Image.asset("assets/images/google.png", width: 30),
+                Text(
+                  "Login with Google",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 2,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          SizedBox(height: 20),
+          Padding(
+            padding: EdgeInsets.only(top: 4.0),
+            child: InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (ctx) => AuthScreen(authType: 1)),
+                );
+              },
+              child: Center(
+                child: Text(
+                  "Not Yet Have Account? Register here",
+                  style: TextStyle(color: Colors.blue),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_main_home.dart">
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../helpers/brands_cubit.dart';
+import '../../helpers/brands_states.dart';
+import '../../helpers/product_cubit.dart';
+import 'custom_card.dart';
+
+class CustomMainScreen extends StatelessWidget {
+  CustomMainScreen({super.key, required this.brandCubit, this.list});
+
+  final BrandsCubit brandCubit;
+  late List<dynamic>? list;
+
+  @override
+  Widget build(BuildContext context) {
+    ProductCubit productCubit = context.watch<ProductCubit>();
+
+    return BlocBuilder<BrandsCubit, BrandsStates>(
+      builder: (ctx, state) {
+        if (state is InitializeState) {
+          if (productCubit.products.length != 0)
+            return SizedBox(
+              height: 200,
+              child: Container(
+                child: Column(
+                  children: [
+                    CircularProgressIndicator(color: Colors.yellow),
+                    SizedBox(height: 20),
+                    Center(child: Text("جاري تحميل البيانات")),
+                  ],
+                ),
+              ),
+            );
+          return Center(
+            child: SizedBox(
+              child: Column(
+                children: [SizedBox(height: 150), Text("لاتوجد منتجات للعرض")],
+              ),
+            ),
+          );
+        } else
+          return GridView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 1,
+              mainAxisExtent: 500,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 2 / 4,
+            ),
+            itemBuilder: (ctx, index) {
+              return CustomCard(
+                product: list?.length != 0
+                    ? list![index]
+                    : productCubit.products[index],
+              );
+            },
+            itemCount: list?.length != 0
+                ? list!.length
+                : productCubit.products.length,
+          );
+      },
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_register.dart">
+import 'dart:math';
+
+import 'package:car_zone/helpers/brands_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../screens/auth_screen.dart';
+import 'custom_button.dart';
+import 'custom_text_field.dart';
+
+class Register extends StatefulWidget {
+  const Register({super.key});
+
+  @override
+  State<Register> createState() => _RegisterState();
+}
+
+class _RegisterState extends State<Register> {
+  late String name;
+  late String email;
+  late String password;
+  late String phone;
+
+  XFile? userImage;
+
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  final TextEditingController passwordController = TextEditingController();
+
+  double passwordStrength = 0;
+  String passwordHint = "";
+
+  void checkPassword(String value) {
+    double strength = 0;
+
+    if (value.length >= 8) strength += 0.25;
+    if (RegExp(r'[A-Z]').hasMatch(value)) strength += 0.25;
+    if (RegExp(r'[0-9]').hasMatch(value)) strength += 0.25;
+    if (RegExp(r'[!@#\$%^&*(),.?":{}|<>]').hasMatch(value)) {
+      strength += 0.25;
+    }
+
+    setState(() {
+      passwordStrength = strength;
+      if (strength < 0.5) {
+        passwordHint = "كلمة المرور ضعيفة";
+      } else if (strength < 0.75) {
+        passwordHint = "كلمة المرور متوسطة";
+      } else {
+        passwordHint = "كلمة المرور قوية 🔐";
+      }
+    });
+  }
+
+  String generateStrongPassword() {
+    const chars = 'AaBbCcDdEeFfGgHh1234567890!@#%^&*';
+    final random = Random();
+    return List.generate(12, (_) => chars[random.nextInt(chars.length)]).join();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<BrandsCubit>();
+    final box = GetStorage();
+
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: SingleChildScrollView(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+        ),
+        child: Form(
+          key: _formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              /// ---------------- NAME ----------------
+              CustomTextField(
+                label: "Enter your Name",
+                hintText: "Name",
+                icon: Icons.person,
+                autofillHints: const [AutofillHints.name],
+                textInputAction: TextInputAction.next,
+                onChanged: (value) => name = value,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Name is required";
+                  }
+                  if (value.length < 4) {
+                    return "Name must be at least 4 characters";
+                  }
+                  return null;
+                },
+              ),
+
+              const SizedBox(height: 16),
+
+              /// ---------------- EMAIL ----------------
+              CustomTextField(
+                label: "Enter your Email",
+                hintText: "Email",
+                icon: Icons.email,
+                keyboardType: TextInputType.emailAddress,
+                autofillHints: const [AutofillHints.email],
+                textInputAction: TextInputAction.next,
+                onChanged: (value) => email = value,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Email is required";
+                  }
+                  final emailRegex = RegExp(
+                    r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                  );
+                  if (!emailRegex.hasMatch(value)) {
+                    return "Enter a valid email";
+                  }
+                  return null;
+                },
+              ),
+
+              const SizedBox(height: 16),
+
+              /// ---------------- PASSWORD ----------------
+              CustomTextField(
+                label: "Enter your password",
+                hintText: "Password",
+                icon: Icons.lock,
+                isObSecure: true,
+                controller: passwordController,
+                autofillHints: const [AutofillHints.newPassword],
+                textInputAction: TextInputAction.next,
+                onChanged: (value) {
+                  password = value;
+                  checkPassword(value);
+                },
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Password is required";
+                  }
+                  if (value.length < 6) {
+                    return "Password must be at least 6 characters";
+                  }
+                  return null;
+                },
+              ),
+
+              const SizedBox(height: 6),
+
+              LinearProgressIndicator(
+                value: passwordStrength,
+                backgroundColor: Colors.grey.shade300,
+                color: passwordStrength < 0.5
+                    ? Colors.red
+                    : passwordStrength < 0.75
+                    ? Colors.orange
+                    : Colors.green,
+              ),
+
+              const SizedBox(height: 4),
+
+              Text(
+                passwordHint,
+                style: TextStyle(
+                  color: passwordStrength < 0.5
+                      ? Colors.red
+                      : passwordStrength < 0.75
+                      ? Colors.orange
+                      : Colors.green,
+                ),
+              ),
+
+              TextButton(
+                onPressed: () {
+                  final generated = generateStrongPassword();
+                  passwordController.text = generated;
+                  password = generated;
+                  checkPassword(generated);
+                },
+                child: const Text("اقتراح كلمة مرور قوية"),
+              ),
+
+              const SizedBox(height: 16),
+
+              /// ---------------- PHONE ----------------
+              CustomTextField(
+                label: "Enter your phone",
+                hintText: "Phone",
+                icon: Icons.phone,
+                keyboardType: TextInputType.phone,
+                autofillHints: const [AutofillHints.telephoneNumber],
+                textInputAction: TextInputAction.done,
+                onChanged: (value) => phone = value,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Phone number is required";
+                  }
+                  if (value.length < 7) {
+                    return "Enter a valid phone number";
+                  }
+                  return null;
+                },
+              ),
+
+              const SizedBox(height: 12),
+
+              /// ---------------- AVATAR ----------------
+              const Text(
+                "Avatar",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+              ),
+
+              const SizedBox(height: 10),
+
+              InkWell(
+                onTap: () async {
+                  final picker = ImagePicker();
+                  final image = await picker.pickImage(
+                    source: ImageSource.gallery,
+                  );
+                  if (image != null) {
+                    setState(() => userImage = image);
+                    box.write("user_image", image.path);
+                  }
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(2),
+                  width: 100,
+                  height: 95,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(15),
+                    border: Border.all(color: Colors.grey, width: 2),
+                  ),
+                  child: const Icon(Icons.person, color: Colors.grey, size: 60),
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              /// ---------------- REGISTER BUTTON ----------------
+              CustomButton(
+                buttonText: 'Register',
+                onSave: () async {
+                  if (_formKey.currentState!.validate()) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('جاري تسجيلك......')),
+                    );
+
+                    final success = await cubit.registerUser(
+                      name: name,
+                      email: email,
+                      password: password,
+                    );
+
+                    if (!mounted) return;
+
+                    if (success) {
+                      Navigator.pushNamed(context, 'main');
+                    }
+                  }
+                },
+              ),
+
+              const SizedBox(height: 20),
+
+              /// ---------------- LOGIN LINK ----------------
+              Padding(
+                padding: const EdgeInsets.only(top: 4.0),
+                child: InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (ctx) => AuthScreen(authType: 0),
+                      ),
+                    );
+                  },
+                  child: const Center(
+                    child: Text(
+                      "Already Have Account? Login here",
+                      style: TextStyle(color: Colors.blue),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_search.dart">
+// import 'package:flutter/material.dart';
+//
+// import 'custom_header.dart';
+//
+// class CustomSearch extends StatelessWidget {
+//   late Function(String)? onChanged;
+//   CustomSearch({this.onChanged});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     String selectedValue = "";
+//     return
+//
+//       TextField(
+//       style: const TextStyle(color: Colors.white),
+//       onChanged: (value) async {
+//         selectedValue = value;
+//         CustomHeader(value: selectedValue);
+//         if (onChanged != null) onChanged!(value);
+//       },
+//       decoration: InputDecoration(
+//         border: OutlineInputBorder(
+//           borderRadius: BorderRadius.circular(10),
+//           borderSide: const BorderSide(color: Colors.white, width: 2),
+//         ),
+//         focusedBorder: const OutlineInputBorder(
+//           borderSide: BorderSide(color: Colors.white, width: 2),
+//         ),
+//
+//         label: const Text(
+//           "Search for cars",
+//           style: TextStyle(color: Colors.white),
+//         ),
+//         hint: const Text("Search", style: TextStyle(color: Colors.white)),
+//       ),
+//     );
+//   }
+// }
+</file>
+
+<file path="lib/ui/components/custom_text_field.dart">
+import 'package:flutter/material.dart';
+
+class CustomTextField extends StatelessWidget {
+  final String hintText;
+  final String label;
+  final IconData icon;
+  final bool isObSecure;
+  final Function(String)? onChanged;
+  final TextInputType? keyboardType;
+  final TextEditingController? controller;
+  final String? Function(String?)? validator;
+  final Iterable<String>? autofillHints;
+  final TextInputAction? textInputAction;
+
+  const CustomTextField({
+    super.key,
+    required this.hintText,
+    this.controller,
+    required this.label,
+    required this.icon,
+    this.isObSecure = false,
+    this.onChanged,
+    this.keyboardType,
+    this.validator,
+    this.autofillHints,
+    this.textInputAction,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    bool isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return TextFormField(
+      style: TextStyle(
+        height: 0.5,
+        // color: isDark ? Colors.black : Colors.white,
+      ),
+      controller: controller,
+      keyboardType: keyboardType,
+      onChanged: onChanged,
+      obscureText: isObSecure,
+      autofillHints: autofillHints,
+      textInputAction: textInputAction,
+      maxLines: (!isObSecure && label == "Description") ? 3 : 1,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      validator: validator,
+      decoration: InputDecoration(
+        labelStyle: TextStyle(color: isDark ? Colors.black : Colors.black26),
+        focusedBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.blueAccent),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.grey),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: const BorderSide(color: Colors.red),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        labelText: label,
+        hintText: hintText,
+        prefixIcon: Icon(icon, color: Colors.grey),
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_text.dart">
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+
+class CustomText extends StatelessWidget {
+  const CustomText({super.key, required this.text1, required this.text2});
+
+  final String text1;
+  final String text2;
+
+  @override
+  Widget build(BuildContext context) {
+    bool isDark = Theme.of(context).brightness == Brightness.dark;
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          SizedBox(height: 10),
+          Text(
+            text1.tr(),
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: Colors.black38,
+            ),
+          ),
+          SizedBox(height: 3),
+          Text(
+            text2,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+              color: Colors.black,
+            ),
+          ),
+          SizedBox(height: 10),
+        ],
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/components/custom_title_text.dart">
+import 'package:flutter/material.dart';
+
+class CustomTitleText extends StatelessWidget {
+  final String title;
+  const CustomTitleText({super.key, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(title, style: TextStyle(color: Colors.indigo, fontSize: 18));
+  }
+}
+</file>
+
+<file path="lib/ui/screens/add_car_screen.dart">
+// AddCarScreen - cleaned & fixed (no nested rebuilds, safe snackbars, proper cubit usage)
+import 'dart:io';
+
+import 'package:car_zone/helpers/brands_cubit.dart';
+import 'package:car_zone/helpers/brands_states.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../../helpers/data.dart';
+import '../../helpers/product_cubit.dart';
+import '../../helpers/validators/add_car_validators.dart';
+import '../../models/product.dart';
+import '../components/custom_dropdown.dart';
+import '../components/custom_text_field.dart';
+import '../components/custom_title_text.dart';
+
+class AddCarScreen extends StatefulWidget {
+  List<DropdownMenuEntry<String>> dropdownMenuEntriesforYemeniProvinces;
+  String? value;
+  int? update;
+  Product? product;
+  AddCarScreen({
+    super.key,
+    this.product,
+    this.update,
+    this.value,
+    required this.dropdownMenuEntriesforYemeniProvinces,
+  });
+  @override
+  State<AddCarScreen> createState() => _AddCarScreenState();
+}
+
+class _AddCarScreenState extends State<AddCarScreen> {
+  late int user_id = 0;
+  XFile? main_image;
+  List<XFile?>? image = [];
+  String resultMessage = "";
+
+  late TextEditingController titleController;
+  late TextEditingController engineController;
+  late TextEditingController descriptionController;
+  late TextEditingController carStatusController;
+  late TextEditingController fuelTypeController;
+  late TextEditingController modelController;
+  late TextEditingController latitudeController;
+  late TextEditingController longitudeController;
+  late TextEditingController priceController;
+  late TextEditingController brandIdController;
+  late TextEditingController provinceIdController;
+
+  String selectedGov = "Sana'a";
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Initialize controllers
+    titleController = TextEditingController();
+    descriptionController = TextEditingController();
+    carStatusController = TextEditingController();
+    fuelTypeController = TextEditingController();
+    modelController = TextEditingController();
+    engineController = TextEditingController();
+    latitudeController = TextEditingController();
+    longitudeController = TextEditingController();
+    priceController = TextEditingController();
+    brandIdController = TextEditingController();
+    provinceIdController = TextEditingController();
+
+    // Prepare dropdown entries for provinces (unchanged logic)
+    widget.value == null
+        ? widget.dropdownMenuEntriesforYemeniProvinces =
+              yemeniProvinces["Sana'a"]!.map((prov) {
+                return DropdownMenuEntry(
+                  value: yemeniProvinces["Sana'a"]!.indexOf(prov).toString(),
+                  label: prov,
+                );
+              }).toList()
+        : widget.dropdownMenuEntriesforYemeniProvinces =
+              yemeniProvinces[widget.value]!.map((prov) {
+                return DropdownMenuEntry(
+                  value: yemeniProvinces[widget.value]!
+                      .indexOf(prov)
+                      .toString(),
+                  label: prov,
+                );
+              }).toList();
+
+    // If updating and a product was already provided synchronously, fill controllers.
+    if (widget.update == 1 && widget.product != null) {
+      final p = widget.product!;
+      titleController.text = p.title ?? '';
+      descriptionController.text = p.description ?? '';
+      carStatusController.text = p.car_status ?? '';
+      fuelTypeController.text = p.fuel_type ?? '';
+      modelController.text = p.model_car.toString() ?? '';
+      engineController.text = p.engine_number.toString() ?? '';
+      latitudeController.text = p.latitude?.toString() ?? '';
+      longitudeController.text = p.longitude?.toString() ?? '';
+      priceController.text = p.price.toString() ?? '';
+      brandIdController.text = p.brand_id?.toString() ?? '';
+      provinceIdController.text = p.province_id?.toString() ?? '';
+    }
+
+    // Move cubit invocations out of build() — safe to call after first frame
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      BrandsCubit brandsCubit = context.read<BrandsCubit>();
+      ProductCubit productCubit = context.read<ProductCubit>();
+
+      // keep your original behaviour: get all products & brands; idempotent calls expected
+      // cubit.getAllProducts();
+      brandsCubit.getBrands();
+
+      if (widget.product != null) {
+        // get brand name for this product (keeps your original logic)
+        brandsCubit.getBrandNameFromID(
+          brand_id: widget.product!.brand_id,
+          update: widget.update ?? 0,
+        );
+
+        // If you need to fetch full product details from server, call it here:
+        final pid = int.tryParse(widget.product!.id.toString());
+        if (pid != null) {
+          productCubit.getSpecificProduct(productID: pid);
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    // dispose controllers
+    titleController.dispose();
+    descriptionController.dispose();
+    carStatusController.dispose();
+    fuelTypeController.dispose();
+    modelController.dispose();
+    engineController.dispose();
+    latitudeController.dispose();
+    longitudeController.dispose();
+    priceController.dispose();
+    brandIdController.dispose();
+    provinceIdController.dispose();
+    super.dispose();
+  }
+
+  String selectedDate = "Select your date";
+
+  @override
+  Widget build(BuildContext context) {
+    final brandsCubit = context.read<BrandsCubit>();
+    ProductCubit productCubit = context.watch<ProductCubit>();
+    bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final _formKey = GlobalKey<FormState>();
+
+    // Determine item count (same logic as original)
+    int? itemCount =
+        (productCubit.update == 1 &&
+            (productCubit.product?.subImages?.length ?? 0) != 0)
+        ? productCubit.product!.subImages!.length
+        : image?.length;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Center(
+          child: (widget.update ?? 0) == 1
+              ? Text("تحديث المنتج")
+              : Text("اضافة منتج"),
+        ),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: BlocConsumer<BrandsCubit, BrandsStates>(
+            listener: (context, state) {
+              if (!(state is InitializeState)) {
+                try {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    final message = productCubit.resultMessage;
+                    if (message != null && message.isNotEmpty) {
+                      if (message
+                              .substring(
+                                productCubit.resultMessage.length - 4,
+                                productCubit.resultMessage.length,
+                              )
+                              .toString() ==
+                          "true") {
+                        Navigator.pushNamed(context, "main");
+                        return;
+                      }
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Center(child: Text(message))),
+                      );
+                      return;
+                    }
+                  });
+                } catch (_) {}
+              }
+              // handle side-effects safely here (outside build)
+              // Show messages if cubit has a resultMessage or if state indicates success.
+              // We don't assume specific state subclasses; show snack if cubit.resultMessage non-empty.
+              // Note: if you want navigation after success, handle it here based on specific state types.
+
+              return;
+            },
+            builder: (context, state) {
+              // Render the form. Keep UI pure; no side-effects here.
+              // If you want to show a loading spinner for some states, check specific states here.
+
+              return SingleChildScrollView(
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // Title
+                      CustomTextField(
+                        label: "Title",
+                        controller: titleController,
+                        hintText: "Enter title...",
+                        icon: Icons.add_card_rounded,
+                        validator: (v) =>
+                            AddCarValidators.requiredText(v, min: 3),
+
+                        onChanged:
+                            (
+                              value,
+                            ) {}, // don't setState here (prevents keyboard closing)
+                      ),
+                      SizedBox(height: 16),
+
+                      // Description
+                      CustomTextField(
+                        label: "Description",
+                        controller: descriptionController,
+                        hintText: "Write car description...",
+                        icon: Icons.description,
+                        onChanged: (value) {},
+                      ),
+                      SizedBox(height: 16),
+
+                      // Car Status
+                      CustomDropdown(
+                        hintText: "Car Condition",
+                        label: widget.update == 1 && widget.product != null
+                            ? (productCubit.product?.car_status ??
+                                  "Choose car condition")
+                            : "Choose car condition",
+                        dropdownMenuEntries: carTypes,
+                        onSelected: (value) {
+                          // small UI change, safe to rebuild
+                          setState(() {
+                            carStatusController.text = value;
+                          });
+                        },
+                        controller: carStatusController,
+                      ),
+                      SizedBox(height: 16),
+
+                      // Fuel Type
+                      CustomDropdown(
+                        hintText: "Fuel Type",
+                        label: widget.update == 1 && widget.product != null
+                            ? (productCubit.product?.fuel_type ??
+                                  "Choose Fuel Type")
+                            : "Choose Fuel Type",
+                        dropdownMenuEntries: carFuels,
+                        onSelected: (value) {
+                          setState(() {
+                            fuelTypeController.text = value;
+                          });
+                        },
+                        controller: fuelTypeController,
+                      ),
+                      SizedBox(height: 16),
+                      // Model
+                      CustomDropdown(
+                        hintText: "Car Model",
+                        label: widget.update == 1 && widget.product != null
+                            ? (productCubit.product?.model_car.toString() ??
+                                  "Choose Car Model")
+                            : "Choose Car Model",
+                        dropdownMenuEntries: carModels,
+                        onSelected: (value) {
+                          modelController.text = value;
+                          setState(() {});
+                        },
+                        controller: modelController,
+                      ),
+                      SizedBox(height: 16),
+
+                      // Engine Cylinders
+                      CustomTextField(
+                        label:
+                            widget.update == 1 &&
+                                widget.product != null &&
+                                productCubit.product?.engine_number != null
+                            ? productCubit.product!.engine_number?.toString() ??
+                                  ""
+                            : "Engine Number",
+                        controller: engineController,
+                        hintText: "Enter engine Number...",
+                        keyboardType: TextInputType.number,
+                        icon: Icons.settings,
+                        validator: AddCarValidators.engineNumber,
+                        onChanged: (value) {
+                          engineController.text = value;
+                        },
+                      ),
+                      SizedBox(height: 16),
+
+                      // Price
+                      CustomTextField(
+                        label: "Price",
+                        controller: priceController,
+                        hintText: widget.update == 1 && widget.product != null
+                            ? productCubit.product?.price.toString() ?? ""
+                            : "Enter price...",
+                        icon: Icons.price_check,
+                        keyboardType: TextInputType.number,
+                        onChanged: (value) {},
+                      ),
+                      SizedBox(height: 16),
+
+                      // Latitude
+                      CustomTextField(
+                        label: "Latitude",
+                        controller: latitudeController,
+                        hintText: "Enter latitude...",
+                        icon: Icons.location_on,
+                        keyboardType: TextInputType.number,
+                        onChanged: (value) {},
+                      ),
+                      SizedBox(height: 16),
+                      // Longitude
+                      CustomTextField(
+                        label: "Longitude",
+                        controller: longitudeController,
+                        hintText: "Enter longitude...",
+                        icon: Icons.location_on,
+                        keyboardType: TextInputType.number,
+                        onChanged: (value) {},
+                      ),
+                      SizedBox(height: 16),
+
+                      // Brand (Dropdown)
+                      CustomDropdown(
+                        hintText: "Brand",
+                        label: widget.update == 1 && widget.product != null
+                            ? brandsCubit.brandName.toString()
+                            : "Choose Brand",
+                        dropdownMenuEntries:
+                            [], // keep your existing logic for population elsewhere
+                        onSelected: (value) {
+                          setState(() {
+                            brandIdController.text = value;
+                          });
+                        },
+                        controller: brandIdController,
+                      ),
+                      SizedBox(height: 16),
+
+                      // Province (Governate)
+                      CustomDropdown(
+                        hintText: "Governate",
+
+                        label: "Choose Governate",
+                        validator: AddCarValidators.provinceId,
+                        dropdownMenuEntries: governates ?? [],
+                        onSelected: (value) {
+                          setState(() {
+                            selectedGov = value;
+                          });
+                        },
+                        controller: TextEditingController(),
+                      ),
+                      SizedBox(height: 16),
+
+                      CustomDropdown(
+                        hintText: "Province",
+                        label: widget.update == 1 && widget.product != null
+                            ? (productCubit.product?.province_id.toString() ??
+                                  "Choose Province")
+                            : "Choose Province",
+                        dropdownMenuEntries: yemeniProvinces[selectedGov] ?? [],
+                        onSelected: (value) {
+                          provinceIdController.text =
+                              yemeniProvinces[selectedGov]!
+                                  .indexOf(value)
+                                  .toString();
+                          setState(() {});
+                        },
+                        controller: provinceIdController,
+                      ),
+                      SizedBox(height: 16),
+
+                      // Primary Image
+                      CustomTitleText(title: "Primary Car Image"),
+                      IconButton(
+                        onPressed: () async {
+                          final picked = await ImagePicker().pickImage(
+                            source: ImageSource.gallery,
+                          );
+                          if (picked != null) {
+                            print(picked.path);
+                            setState(() {
+                              main_image = XFile(picked.path);
+                            });
+                          }
+                        },
+                        icon: Container(
+                          width: 100,
+                          height: 100,
+                          child: main_image != null
+                              ? Image.file(
+                                  File(main_image!.path),
+                                  fit: BoxFit.cover,
+                                )
+                              : (widget.update == 1 &&
+                                    widget.product != null &&
+                                    productCubit.product?.main_image != null)
+                              ? Image.file(
+                                  File(productCubit.product!.main_image!.path),
+                                  fit: BoxFit.cover,
+                                )
+                              : Image.asset("assets/icons/car.webp"),
+                        ),
+                      ),
+
+                      // Sub Images
+                      CustomTitleText(title: "Car Sub Images"),
+                      IconButton(
+                        onPressed: () async {
+                          XFile? picked = await ImagePicker().pickImage(
+                            source: ImageSource.gallery,
+                          );
+                          setState(() {
+                            if (picked != null) image?.add(XFile(picked.path));
+                          });
+                        },
+                        icon: Icon(Icons.upload),
+                      ),
+                      SizedBox(
+                        height: 150,
+                        child: GridView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 4,
+                                childAspectRatio: 1,
+                                crossAxisSpacing: 5,
+                                mainAxisExtent: 250,
+                                mainAxisSpacing: 5,
+                              ),
+                          itemBuilder: (ctx, index) {
+                            if (image!.length > 5 || image!.length == 0)
+                              return Container();
+                            return Container(
+                              width: 170,
+                              height: 170,
+                              clipBehavior: Clip.antiAlias,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.rectangle,
+                              ),
+                              child: image?.length != 0
+                                  ? Image.file(
+                                      File(image![index]!.path),
+                                      fit: BoxFit.fill,
+                                    )
+                                  : (widget.update == 1 &&
+                                        widget.product != null &&
+                                        image?.length != 0)
+                                  ? Image.file(
+                                      File(image![index]!.path),
+                                      fit: BoxFit.fill,
+                                    )
+                                  : Image.asset("assets/icons/car.webp"),
+                            );
+                          },
+                          itemCount: image!.length,
+                        ),
+                      ),
+
+                      // Inserted Bloc button (Send / Update)
+                      SizedBox(height: 64),
+
+                      // BUTTON: no nested BlocBuilder — uses cubit methods directly
+                      ElevatedButton(
+                        style: ButtonStyle(
+                          padding: MaterialStateProperty.all(
+                            EdgeInsets.symmetric(vertical: 16),
+                          ),
+                          backgroundColor: MaterialStateProperty.all(
+                            Colors.indigo,
+                          ),
+                        ),
+                        child: Text(
+                          "Send",
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        onPressed: () async {
+                          final box = GetStorage();
+                          if (!_formKey.currentState!.validate()) return;
+
+                          final subImagesError = AddCarValidators.subImages(
+                            image,
+                          );
+                          if (subImagesError != null) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(subImagesError)),
+                            );
+                            return;
+                          }
+
+                          if (main_image == null) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text("الصورة الرئيسية مطلوبة")),
+                            );
+                            return;
+                          }
+                          // ensure required fields exist (simple validation)
+                          if (box.read("user_id") != null) {
+                            final t = titleController.text;
+                            final d = descriptionController.text;
+                            final p = priceController.text;
+                            final b = brandIdController.text;
+                            final ec = engineController.text;
+                            final cs = carStatusController.text;
+                            final m = modelController.text;
+                            final f = fuelTypeController.text;
+                            final pr = provinceIdController.text;
+
+                            if (titleController.text.isEmpty ||
+                                descriptionController.text.isEmpty ||
+                                brandIdController.text.isEmpty ||
+                                priceController.text.isEmpty ||
+                                provinceIdController.text.isEmpty ||
+                                engineController.text.isEmpty ||
+                                carStatusController.text.isEmpty ||
+                                modelController.text.isEmpty ||
+                                fuelTypeController.text.isEmpty ||
+                                main_image == null) {
+                              // safe to show snackbar here — we're in a button callback (not build)
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Center(
+                                    child: Text(
+                                      "يرجى ملء الحقول المطلوبة"
+                                      """
+                                      ${(t, d, p, pr, cs, ec, f, m)}
+                                      """,
+                                    ),
+                                  ),
+                                ),
+                              );
+                              return;
+                            }
+                            // ADD PRODUCT
+                            if (widget.update != 1) {
+                              resultMessage = await productCubit.addProduct(
+                                title: titleController.text,
+                                description: descriptionController.text,
+                                price: double.parse(priceController.text),
+                                brand_id: int.parse(brandIdController.text),
+                                car_status: carStatusController.text,
+                                engine_number: int.parse(
+                                  engineController.text.toString(),
+                                ),
+                                fuel_type: fuelTypeController.text,
+                                model_car: int.parse(
+                                  modelController.text.toString(),
+                                ),
+                                province_id: int.parse(
+                                  provinceIdController.text.toString(),
+                                ),
+                                main_image: main_image!,
+                                user_id: box.read("user_id"),
+                                subImages: image,
+                              );
+                              print(productCubit.resultMessage);
+                              // show snackbar after add
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Center(
+                                    child: Text(
+                                      productCubit.resultMessage,
+                                      style: TextStyle(
+                                        color: isDark
+                                            ? Colors.black
+                                            : Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              );
+                              Navigator.pop(context);
+                            } else {
+                              // UPDATE PRODUCT
+                              resultMessage = await productCubit.updateProduct(
+                                product_id: int.parse(
+                                  widget.product!.id.toString(),
+                                ),
+                                title: titleController.text,
+                                description: descriptionController.text,
+                                price: double.parse(priceController.text),
+                                brand_id: int.parse(brandIdController.text),
+                                car_status: carStatusController.text,
+                                engine_number: int.parse(engineController.text),
+                                fuel_type: fuelTypeController.text,
+                                model_car: int.parse(modelController.text),
+                                province_id: int.parse(
+                                  provinceIdController.text,
+                                ),
+                                main_image: main_image!,
+                                user_id: box.read('user_id')!,
+                                subImages: image,
+                              );
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Center(
+                                    child: Text(productCubit.resultMessage),
+                                  ),
+                                ),
+                              );
+                            }
+                          }
+                        },
+                      ),
+
+                      SizedBox(height: 20),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/screens/auth_screen.dart">
+import 'package:car_zone/ui/components/custom_register.dart';
+import 'package:flutter/material.dart';
+
+import '../components/custom_login.dart';
+
+class AuthScreen extends StatelessWidget {
+  int authType;
+
+  AuthScreen({super.key, required this.authType});
+
+  @override
+  Widget build(BuildContext context) {
+    late String email;
+    late String password;
+    bool isDark = Theme.of(context).brightness == Brightness.dark;
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: SafeArea(
+        child: Scaffold(
+          backgroundColor: isDark ? Colors.black : Colors.blueGrey.shade100,
+          resizeToAvoidBottomInset: false,
+          appBar: AppBar(
+            title: authType == 1
+                ? Center(child: Text("Register Screen"))
+                : Center(child: Text("Login Screen")),
+          ),
+          body: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: MediaQuery.sizeOf(context).height / 20,
+            ),
+            child: authType == 1 ? Register() : Login(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/screens/brand_screen.dart">
+import 'package:flutter/material.dart';
+
+import '../../mvvm/brand_vm.dart';
+
+class BrandScreen extends StatefulWidget {
+  const BrandScreen({super.key});
+
+  @override
+  State<BrandScreen> createState() => _BrandScreenState();
+}
+
+class _BrandScreenState extends State<BrandScreen> {
+  BrandVM brandvm = BrandVM();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold();
+  }
+}
+</file>
+
+<file path="lib/ui/screens/car_details_screen.dart">
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:get_storage/get_storage.dart';
+
+import '../../models/product.dart';
+import '../components/custom_alert.dart';
+import '../components/custom_features.dart';
+
+class CarDetailsScreen extends StatefulWidget {
+  late Product? product;
+  CarDetailsScreen({super.key, required this.product});
+  @override
+  State<CarDetailsScreen> createState() => _CarDetailsScreenState();
+}
+
+class _CarDetailsScreenState extends State<CarDetailsScreen> {
+  @override
+  Widget build(BuildContext context) {
+    bool isDark = Theme.of(context).brightness == Brightness.dark;
+    Product product = ModalRoute.settingsOf(context)?.arguments as Product;
+    return Scaffold(
+      appBar: AppBar(),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Container(
+              clipBehavior: Clip.antiAlias,
+              height: 100,
+              decoration: BoxDecoration(
+                color: Colors.grey,
+
+                shape: BoxShape.rectangle,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Center(
+                child: Image.asset(
+                  width: double.infinity,
+                  "assets/images/download.jpg",
+                  fit: BoxFit.fill,
+                ),
+              ),
+            ),
+            SizedBox(height: 30),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(product.title, style: TextStyle(fontSize: 24)),
+
+                Text(
+                  "\$${product.price}",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 28),
+                ),
+              ],
+            ),
+            SizedBox(height: 10),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                custom_features(
+                  text1: 'Engine',
+                  text2: product.engine_number == null
+                      ? "4"
+                      : product.engine_number.toString(),
+                  icon: FontAwesomeIcons.sliders,
+                ),
+                custom_features(
+                  text1: 'Fuel',
+                  text2: product.fuel_type,
+                  icon: FontAwesomeIcons.gasPump,
+                ),
+                custom_features(
+                  text1: 'Status',
+                  text2: product.car_status,
+                  icon: FontAwesomeIcons.calendar,
+                ),
+              ],
+            ),
+            SizedBox(height: 8),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                custom_features(
+                  text1: 'Model',
+                  text2: product.model_car == null
+                      ? "2025"
+                      : product.model_car.toString(),
+                  icon: FontAwesomeIcons.markdown,
+                ),
+                custom_features(
+                  text1: 'Max Speed',
+                  text2: '200 KM/H',
+                  icon: FontAwesomeIcons.gaugeHigh,
+                ),
+                custom_features(
+                  text1: 'Transmission',
+                  text2: 'Automatic',
+                  icon: FontAwesomeIcons.meteor,
+                ),
+              ],
+            ),
+            SizedBox(height: 30),
+
+            Text(
+              "Car Details",
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 20),
+
+            Text(
+              "Lorem ipsum dolor sit amet, consectetur adipiscing \n elit."
+              "Sed do eiusmod tempor incididunt ut labore et \n dolore  ."
+              "Ut enim ad minim veniam, quis nostrud \n exercitation ullamco laboris.",
+              maxLines: 4,
+              textAlign: TextAlign.start,
+              overflow: TextOverflow.ellipsis,
+            ),
+            SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  flex: 6,
+                  child: Container(
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: Color(0xff2f4f9f),
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Center(
+                      child: Text(
+                        "Buy Now",
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 5),
+                Expanded(
+                  flex: 4,
+                  child: InkWell(
+                    onTap: () async {
+                      final box = GetStorage();
+                      if (box.read("user_id") == null)
+                        customLoginAlert(context: context);
+                    },
+                    child: Container(
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: Color(0xffdae0e7),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: Center(
+                        child: Text(
+                          "Message Seller",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/screens/client_products_screen.dart">
+import 'package:car_zone/constants/constants.dart';
+import 'package:car_zone/helpers/product_cubit.dart';
+import 'package:car_zone/helpers/product_states.dart';
+import 'package:car_zone/ui/components/custom_card.dart';
+import 'package:car_zone/ui/components/custom_clipper.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
+
+import '../../models/product.dart';
+
+class ClientProductsScreen extends StatefulWidget {
+  const ClientProductsScreen({super.key});
+
+  @override
+  State<ClientProductsScreen> createState() => _ClientProductsScreenState();
+}
+
+class _ClientProductsScreenState extends State<ClientProductsScreen> {
+  @override
+  void initState() {
+    super.initState();
+
+    context.read<ProductCubit>().getUserProducts();
+  }
+
+  List<Product> products = [];
+
+  @override
+  Widget build(BuildContext context) {
+    setState(() {
+      List<Product> products = context.read<ProductCubit>().userProducts;
+    });
+    bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final box = GetStorage();
+    return Scaffold(
+      body: BlocBuilder<ProductCubit, ProductStates>(
+        builder: (ctx, state) {
+          if (state is InitializeState)
+            return Center(
+              child: CircularProgressIndicator(color: Colors.yellow),
+            );
+          else if (state is FetchedUserProductsState) {
+            print('(${state.products},${state})');
+
+            return Container(
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: ClipPath(
+                      clipper: CustomClip(),
+                      child: Container(
+                        height: 150,
+                        color: Constants.SECONDCOLOR,
+                        child: Center(
+                          child: Text(
+                            "منتجاتي",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SliverList(
+                    delegate: SliverChildBuilderDelegate((ctx, index) {
+                      return CustomCard(product: state.products[index]);
+                    }, childCount: state.products.length),
+                  ),
+                ],
+              ),
+            );
+          } else
+            return Center(child: Text("ليس هناك منتجات للعرض"));
+        },
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/screens/clip_test.dart">
+import 'package:car_zone/ui/components/custom_clipper.dart';
+import 'package:flutter/material.dart';
+
+class ClipTest extends StatefulWidget {
+  const ClipTest({super.key});
+
+  @override
+  State<ClipTest> createState() => _ClipTestState();
+}
+
+class _ClipTestState extends State<ClipTest> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(child: SizedBox()),
+          SliverToBoxAdapter(
+            child: ClipPath(
+              clipper: CustomClip(),
+              child: Container(height: 200, color: Colors.indigo),
+            ),
+          ),
+          SliverList.builder(
+            itemBuilder: (ctx, index) {
+              return Container(
+                margin: EdgeInsets.only(bottom: 10),
+                height: 100,
+                color: Colors.blue,
+              );
+            },
+            itemCount: 10,
+          ),
+        ],
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/screens/favorite_screen.dart">
+import 'package:car_zone/helpers/brands_cubit.dart';
+import 'package:car_zone/helpers/favorite_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_storage/get_storage.dart';
+
+import '../../helpers/favorite_states.dart';
+import '../../helpers/product_cubit.dart';
+import '../../helpers/search_cubit.dart';
+import '../../helpers/search_states.dart';
+import '../../models/product.dart';
+import '../components/custom_card.dart';
+import '../components/custom_clipper.dart';
+import '../components/custom_header.dart';
+
+class FavoiriteScreen extends StatefulWidget {
+  late bool isFav;
+
+  FavoiriteScreen({super.key, required this.isFav});
+
+  @override
+  State<FavoiriteScreen> createState() => _FavoiriteScreenState();
+}
+
+class _FavoiriteScreenState extends State<FavoiriteScreen> {
+  List<Product> results = [];
+  @override
+  void initState() {
+    super.initState();
+    BrandsCubit brandsCubit = context.read<BrandsCubit>();
+    ProductCubit productCubit = context.read<ProductCubit>();
+    WidgetsBinding.instance.addPostFrameCallback((callback) {
+      final searchCubit = context.read<SearchCubit>();
+      results = searchCubit.results;
+      if (results.length != 0 || results.isNotEmpty) results = [];
+      productCubit.getAllProducts();
+      productCubit.getAllProducts();
+      final products = productCubit.products;
+      context.read<FavoriteCubit>().filterAllFavoriteProducts(
+        products: products,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    FavoriteCubit favoriteCubit = context.watch<FavoriteCubit>();
+    final brandCubit = context.read<BrandsCubit>();
+
+    final box = GetStorage();
+
+    return results.length != 0 || results.isNotEmpty && widget.isFav
+        ? CustomScrollView(
+            slivers: [
+              // ---------------- HEADER ----------------
+              SliverToBoxAdapter(
+                child: ClipPath(
+                  clipper: CustomClip(),
+                  child: Container(
+                    height: 150,
+                    color: Colors.indigo,
+                    child: CustomHeader(value: ''),
+                  ),
+                ),
+              ),
+
+              // ---------------- PRODUCT LIST ----------------
+              BlocBuilder<SearchCubit, SearchStates>(
+                builder: (context, state) {
+                  if (state is LoadingSearchState) {
+                    return const SliverToBoxAdapter(
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  }
+
+                  if (results.isEmpty ||
+                      state is InitializeSearchState ||
+                      results.length == 0) {
+                    return const SliverToBoxAdapter(
+                      child: Center(child: Text("لا توجد منتجات")),
+                    );
+                  }
+
+                  if (state is FoundSearchState) {
+                    results = state.results;
+                    return SliverList(
+                      delegate: SliverChildBuilderDelegate((context, index) {
+                        return CustomCard(product: results[index]);
+                      }, childCount: results.length),
+                    );
+                  } else {
+                    return SliverToBoxAdapter();
+                  }
+                },
+              ),
+            ],
+          )
+        : CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: ClipPath(
+                  clipper: CustomClip(),
+                  child: Container(
+                    height: 150,
+                    color: Colors.indigo,
+                    child: CustomHeader(value: ''),
+                  ),
+                ),
+              ),
+
+              BlocBuilder<FavoriteCubit, FavoritesStates>(
+                builder: (ctx, state) {
+                  if (state is InitializeState) {
+                    if (favoriteCubit.favProducts.length == 0) {
+                      return SliverToBoxAdapter(
+                        child: Center(
+                          child: Text(
+                            "لا توجد منتجات في المفضلة",
+                            style: TextStyle(
+                              color: isDark ? Colors.black54 : Colors.white,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                  }
+                  if (state is FavoritesUpdatedState) {
+                    List<Product> favorites = favoriteCubit.favProducts;
+                    return SliverGrid.builder(
+                      // physics: NeverScrollableScrollPhysics(),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 1,
+                        mainAxisExtent: 340,
+                        mainAxisSpacing: 10,
+                        crossAxisSpacing: 10,
+                        childAspectRatio: 2 / 4,
+                      ),
+                      itemBuilder: (ctx, index) {
+                        return CustomCard(
+                          product: favorites[index],
+                          favorite: true,
+                        );
+                      },
+                      itemCount: favorites.length,
+                    );
+                  } else {
+                    return SliverToBoxAdapter();
+                  }
+                },
+              ),
+            ],
+          );
+  }
+}
+</file>
+
+<file path="lib/ui/screens/home_screen.dart">
+import 'package:car_zone/helpers/firebase_messaging_helper.dart';
+import 'package:car_zone/helpers/product_states.dart';
+import 'package:car_zone/ui/components/custom_card.dart';
+import 'package:car_zone/ui/components/custom_clipper.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../helpers/product_cubit.dart';
+import '../../helpers/search_cubit.dart';
+import '../../helpers/search_states.dart';
+import '../../models/product.dart';
+import '../components/custom_header.dart';
+
+class HomeScreen extends StatefulWidget {
+  bool type = true;
+
+  HomeScreen({super.key, required this.type});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  List<Product> results = [];
+  @override
+  void initState() {
+    super.initState();
+    SearchCubit searchCubit = context.read<SearchCubit>();
+    ProductCubit productCubit = context.read<ProductCubit>();
+    results = searchCubit.results;
+    if (results.length != 0 || results.isNotEmpty) results = [];
+    productCubit.getAllProducts();
+    // ✅ NOT in build
+  }
+
+  List<Product> list = [];
+  FirebaseMessagingHelper? helper = FirebaseMessagingHelper.getInstance;
+
+  @override
+  Widget build(BuildContext context) {
+    ProductCubit productCubit = context.read<ProductCubit>();
+    setState(() {
+      productCubit.getAllProducts();
+    });
+    return results.length != 0 || results.isNotEmpty && widget.type
+        ?
+    CustomScrollView(
+            slivers: [
+              // ---------------- HEADER ----------------
+              SliverToBoxAdapter(
+                child: ClipPath(
+                  clipper: CustomClip(),
+                  child: Container(
+                    height: 150,
+                    color: Colors.indigo,
+                    child: CustomHeader(value: ''),
+                  ),
+                ),
+              ),
+
+              // ---------------- PRODUCT LIST ----------------
+              BlocBuilder<SearchCubit, SearchStates>(
+                builder: (context, state) {
+                  if (state is LoadingSearchState) {
+                    return const SliverToBoxAdapter(
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  }
+
+                  if (results.isEmpty ||
+                      state is InitializeSearchState ||
+                      results.length == 0) {
+                    return const SliverToBoxAdapter(
+                      child: Center(child: Text("لا توجد منتجات")),
+                    );
+                  }
+
+                  if (state is FoundSearchState) {
+                    results = state.results;
+                    return SliverList(
+                      delegate: SliverChildBuilderDelegate((context, index) {
+                        return CustomCard(product: results[index]);
+                      }, childCount: results.length),
+                    );
+                  } else {
+                    return SliverToBoxAdapter();
+                  }
+                },
+              ),
+            ],
+          )
+        : CustomScrollView(
+            slivers: [
+              // ---------------- HEADER ----------------
+              SliverToBoxAdapter(
+                child: ClipPath(
+                  clipper: CustomClip(),
+                  child: Container(
+                    height: 150,
+                    color: Colors.indigo,
+                    child: CustomHeader(value: ''),
+                  ),
+                ),
+              ),
+
+              // ---------------- PRODUCT LIST ----------------
+              BlocBuilder<ProductCubit, ProductStates>(
+                builder: (context, state) {
+                  if (state is InitializeState) {
+                    return const SliverToBoxAdapter(
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  }
+
+                  final products = productCubit.products;
+
+                  if (products.isEmpty) {
+                    return const SliverToBoxAdapter(
+                      child: Center(child: Text("لا توجد منتجات")),
+                    );
+                  }
+
+                  if (state is FetchedState) {
+                    return SliverList(
+                      delegate: SliverChildBuilderDelegate((context, index) {
+                        return CustomCard(product: products[index]);
+                      }, childCount: products.length),
+                    );
+                  } else {
+                    return SliverToBoxAdapter();
+                  }
+                },
+              ),
+            ],
+          );
+  }
+}
+</file>
+
+<file path="lib/ui/screens/main_screen.dart">
+import 'package:car_zone/ui/screens/profile_screen.dart';
+import 'package:flutter/material.dart';
+
+import '../../constants/constants.dart';
+import '../../models/product.dart';
+import '../components/custom_drawer.dart';
+import 'add_car_screen.dart';
+import 'favorite_screen.dart';
+import 'home_screen.dart';
+
+class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
+
+  @override
+  State<MainScreen> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends State<MainScreen> {
+  int selectedScreenIndex = 0;
+  String searchText = "لاتوجد نتائج لعرضها";
+  late List<Product> Function(SORTBYOPTIONS) sortTypeFunction;
+  List<Product> list = [];
+  late int selectedIndex = 0;
+  bool search = false;
+
+  final screens = [
+    HomeScreen(type: true),
+    FavoiriteScreen(isFav: true),
+
+    ProfileScreen(),
+  ];
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Scaffold(
+      backgroundColor: Constants.mainColor,
+      drawer: CustomDrawer(),
+      body: Directionality(
+        textDirection: TextDirection.rtl,
+        child: screens[selectedScreenIndex],
+      ),
+      bottomNavigationBar: NavigationBarTheme(
+        data: NavigationBarThemeData(
+          backgroundColor: Constants.appBarColor,
+          indicatorColor: isDark ? Colors.white24 : Colors.black12,
+          labelTextStyle: WidgetStateProperty.resolveWith<TextStyle>((
+            Set<WidgetState> states,
+          ) {
+            final bool isSelected = states.contains(WidgetState.selected);
+            return TextStyle(fontWeight: FontWeight.bold, color: Colors.white);
+          }),
+        ),
+        child: NavigationBar(
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+          selectedIndex: selectedScreenIndex,
+          onDestinationSelected: (index) {
+            setState(() {
+              selectedScreenIndex = index;
+            });
+          },
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined, color: Colors.white),
+
+              label: "الرئيسية",
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.favorite_border_outlined, color: Colors.white),
+
+              label: "المفضلة",
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_off_outlined, color: Colors.white),
+              label: "صفحة الحساب",
+            ),
+          ],
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Colors.yellow.shade600,
+        focusColor: Colors.blue,
+        child: Icon(Icons.add_circle),
+        onPressed: () async {
+          Navigator.pushNamed(
+            context,
+            'add',
+            arguments: AddCarScreen(dropdownMenuEntriesforYemeniProvinces: []),
+          );
+        },
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/screens/profile_screen.dart">
+import 'dart:io';
+
+import 'package:car_zone/constants/constants.dart';
+import 'package:car_zone/ui/components/custom_text_field.dart';
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:image_picker/image_picker.dart';
+
+class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  final box = GetStorage();
+
+  // Logic for Name
+  bool _isEditingName = false;
+  late TextEditingController _nameController;
+  String _currentName = "";
+
+  // Logic for Email
+  bool _isEditingEmail = false;
+  late TextEditingController _emailController;
+  String _currentEmail = "";
+
+  @override
+  void initState() {
+    super.initState();
+    _currentName = box.read('user_name') ?? "اسم المستخدم";
+    _currentEmail = box.read('user_email') ?? "البريد الالكتروني";
+
+    _nameController = TextEditingController(text: _currentName);
+    _emailController = TextEditingController(text: _currentEmail);
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    super.dispose();
+  }
+
+  // Generic save function to keep code clean
+  void _saveField(String key, String value, Function(bool) setEditingState) {
+    if (value.isNotEmpty) {
+      box.write(key, value);
+      setState(() {
+        setEditingState(false);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    bool isDark = Theme.of(context).brightness == Brightness.dark;
+    Color textColor = isDark ? Colors.black38 : Colors.black87;
+    Color cardBg = isDark ? Colors.grey[900]! : Colors.white;
+
+    if (box.read('user_id') != null) {
+      return SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            children: [
+              Text(
+                "معلومات الحساب",
+                style: TextStyle(
+                  color: textColor,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: cardBg,
+                  border: Border.all(
+                    color: isDark ? Colors.white24 : Constants.SECONDCOLOR,
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    children: [
+                      _buildAvatarSection(box),
+                      const SizedBox(height: 30),
+
+                      // --- NAME FIELD ---
+                      _buildEditableRow(
+                        isEditing: _isEditingName,
+                        controller: _nameController,
+                        currentValue: _currentName,
+                        label: "اسم المستخدم",
+                        icon: Icons.person,
+                        isDark: isDark,
+                        onEdit: () => setState(() => _isEditingName = true),
+                        onCancel: () {
+                          _nameController.text = _currentName;
+                          setState(() => _isEditingName = false);
+                        },
+                        onSave: () {
+                          _currentName = _nameController.text;
+                          _saveField(
+                            'user_name',
+                            _currentName,
+                            (val) => _isEditingName = val,
+                          );
+                        },
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      // --- EMAIL FIELD ---
+                      _buildEditableRow(
+                        isEditing: _isEditingEmail,
+                        controller: _emailController,
+                        currentValue: _currentEmail,
+                        label: "البريد الالكتروني",
+                        icon: Icons.email,
+                        isDark: isDark,
+                        onEdit: () => setState(() => _isEditingEmail = true),
+                        onCancel: () {
+                          _emailController.text = _currentEmail;
+                          setState(() => _isEditingEmail = false);
+                        },
+                        onSave: () {
+                          _currentEmail = _emailController.text;
+                          _saveField(
+                            'user_email',
+                            _currentEmail,
+                            (val) => _isEditingEmail = val,
+                          );
+                        },
+                      ),
+
+                      const SizedBox(height: 30),
+
+                      // Products Navigation
+                      _buildProductsButton(context, isDark),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return _buildLoginPlaceholder(isDark);
+  }
+
+  // --- REUSABLE COMPONENTS ---
+
+  Widget _buildEditableRow({
+    required bool isEditing,
+    required TextEditingController controller,
+    required String currentValue,
+    required String label,
+    required IconData icon,
+    required bool isDark,
+    required VoidCallback onEdit,
+    required VoidCallback onCancel,
+    required VoidCallback onSave,
+  }) {
+    return Row(
+      children: [
+        Expanded(
+          child: isEditing
+              ? CustomTextField(
+                  hintText: '',
+                  controller: controller,
+                  label: label,
+                  icon: icon,
+                )
+              : Container(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 14,
+                    horizontal: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: isDark ? Colors.white10 : Colors.grey[100],
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(icon, color: Constants.SECONDCOLOR, size: 20),
+                      const SizedBox(width: 12),
+                      Text(
+                        currentValue,
+                        style: TextStyle(
+                          color: isDark ? Colors.white : Colors.black87,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+        ),
+        const SizedBox(width: 8),
+        isEditing
+            ? Row(
+                children: [
+                  IconButton(
+                    onPressed: onSave,
+                    icon: const Icon(Icons.check_circle, color: Colors.green),
+                  ),
+                  IconButton(
+                    onPressed: onCancel,
+                    icon: const Icon(Icons.cancel, color: Colors.red),
+                  ),
+                ],
+              )
+            : IconButton(
+                onPressed: onEdit,
+                icon: const FaIcon(
+                  FontAwesomeIcons.penToSquare,
+                  size: 18,
+                  color: Constants.SECONDCOLOR,
+                ),
+              ),
+      ],
+    );
+  }
+
+  Widget _buildAvatarSection(GetStorage box) {
+    return InkWell(
+      onTap: () async {
+        XFile? _picked = await ImagePicker().pickImage(
+          source: ImageSource.gallery,
+        );
+        if (_picked != null)
+          setState(() {
+            box.write('user_image', _picked.path);
+          });
+      },
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            height: 85,
+            width: 85,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                width: 2,
+                color: Constants.SECONDCOLOR.withOpacity(0.5),
+              ),
+            ),
+            child: box.read('user_image') == null
+                ? Image.asset("assets/icons/avatar.webp", fit: BoxFit.cover)
+                : Image.file(File(box.read('user_image')), fit: BoxFit.cover),
+          ),
+          Positioned(
+            top: 30,
+            right: 25,
+            child: Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.black45,
+              ),
+              child: Center(child: Icon(Icons.edit)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProductsButton(BuildContext context, bool isDark) {
+    return InkWell(
+      onTap: () => Navigator.pushNamed(context, 'client'),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        decoration: BoxDecoration(
+          color: Constants.SECONDCOLOR.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Constants.SECONDCOLOR.withOpacity(0.3)),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              "منتجاتي",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: isDark ? Colors.white70 : Colors.black87,
+              ),
+            ),
+            const SizedBox(width: 8),
+            const Icon(
+              Icons.inventory_2_outlined,
+              color: Constants.SECONDCOLOR,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLoginPlaceholder(bool isDark) {
+    return Center(
+      child: Text(
+        "يرجى تسجيل الدخول او انشاء حساب جديد",
+        style: TextStyle(color: isDark ? Colors.white54 : Colors.black54),
+      ),
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/screens/search_screen.dart">
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../helpers/search_cubit.dart';
+import '../components/custom_card.dart';
+
+class SearchScreen extends StatefulWidget {
+  SearchScreen({super.key});
+
+  @override
+  State<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends State<SearchScreen> {
+  @override
+  Widget build(BuildContext context) {
+    final searchCubit = context.read<SearchCubit>();
+    if (searchCubit.results.length == 0)
+      return Center(child: Text("لاتوجد نتائج للبحث"));
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 1,
+        mainAxisExtent: 600,
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
+        childAspectRatio: 2 / 4,
+      ),
+      itemBuilder: (ctx, index) {
+        return CustomCard(product: searchCubit.results[index]);
+      },
+      itemCount: searchCubit.results.length,
+    );
+  }
+}
+</file>
+
+<file path="lib/ui/screens/splash_screen.dart">
+import 'package:car_zone/ui/screens/auth_screen.dart';
+import 'package:flutter/material.dart';
+
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fadeAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Animation for a professional fade-in effect
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 2),
+    )..forward();
+
+    _fadeAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    );
+
+    // Navigate to HomeScreen after 5 seconds
+    Future.delayed(Duration(seconds: 5), () {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => AuthScreen(authType: 0)),
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Scaffold(
+      backgroundColor: isDark ? Colors.black : Colors.white,
+      body: FadeTransition(
+        opacity: _fadeAnimation,
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // 🔹 Your app logo
+              SizedBox(width: MediaQuery.sizeOf(context).width),
+              Container(
+                width: 120,
+                height: 120,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
+                    image: AssetImage('assets/icons/shaifLogo.jpg'),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 30),
+
+              // 🔹 Circular progress indicator
+              CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  isDark ? Colors.white : Colors.blue,
+                ),
+                strokeWidth: 3.5,
+              ),
+
+              const SizedBox(height: 20),
+
+              // 🔹 Optional brand name
+              Text(
+                'جارٍ التحميل...',
+                style: TextStyle(
+                  fontSize: 18,
+                  color: isDark ? Colors.white : Colors.black,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+</file>
+
+<file path="pubspec.yaml">
+name: car_zone
+description: "A new Flutter project."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  firebase_core: ^3.15.1
+  dio: ^5.9.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  url_launcher: ^6.3.0
+  get_storage: ^2.1.1
+  image_picker: ^1.1.2
+  uuid: ^4.5.2
+  google_fonts: ^6.3.1
+  google_sign_in: ^7.2.0
+  cloud_firestore: ^5.6.12
+  firebase_auth: ^5.7.0
+  firebase_messaging: ^15.2.10
+  flutter_local_notifications: ^19.5.0
+  font_awesome_flutter: ^10.9.1
+  easy_localization: ^3.0.8
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+#  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+#    get_storage: ^2.1.1
+
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+#  flutter_lints: ^5.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/icons/
+    - assets/images/
+    - assets/translations/
+
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  fonts:
+    - family: Almarai
+      fonts:
+        - asset: assets/fonts/Almarai-Regular.ttf
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
+</file>
+
+<file path="README.md">
+# car_zon_app
+
+A new Flutter project.
+
+## Getting Started
+
+This project is a starting point for a Flutter application.
+
+A few resources to get you started if this is your first Flutter project:
+
+- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.
+</file>
+
+</files>

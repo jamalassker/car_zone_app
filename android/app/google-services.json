@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "172313985998",
+    "project_id": "car-zone-ba4e3",
+    "storage_bucket": "car-zone-ba4e3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:172313985998:android:f9254523e5b6d2a42d619f",
+        "android_client_info": {
+          "package_name": "com.example.car_zon_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "172313985998-t98c74c5862jq212vme7bu3ufllqupgf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTwyJK2NhMtQkJxene7xbofKT1re-Uzbc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "172313985998-lvt0tebe81f06gpq3s4puph9485h9mh2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "172313985998-1cejsf6kf4g4t8ts0jm0de823hvi2vbi.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.carZonApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
